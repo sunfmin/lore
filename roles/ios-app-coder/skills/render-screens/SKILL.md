@@ -11,7 +11,7 @@ A **render test** draws a real screen of the app, the way the app draws it, insi
 - **its layout:** the frames of those elements;
 - **pixels:** only where words cannot say it, such as which end of a bar is white, or whether a board fills the width.
 
-It does not compare against a stored reference image: one breaks on every simulator or Xcode update and differs by architecture; the assertions above hold across both.
+It keeps no reference image: one breaks on every simulator or Xcode update and differs by architecture; the assertions above do not.
 
 ## The harness (one small file per repo)
 
@@ -23,7 +23,7 @@ It does not compare against a stored reference image: one breaks on every simula
   - writes `<repo>/…/out/<name>.png` (git-ignored);
   - returns the PNG's URL, the words (the accessibility labels and values, walked through views and elements together), and each word's frame;
   - hides the window afterwards.
-- SwiftUI builds no accessibility tree unless something is listening. One way to switch it on is a private symbol (`_AXSSetAutomationEnabled`, through `dlsym`). If you copy that, the harness fails the test when the switch is not found. It must never return an empty word list that silently passes `#expect(!says(…))` checks. Private symbols can vanish in any iOS release.
+- SwiftUI builds no accessibility tree unless something is listening. One way to switch it on is a private symbol (`_AXSSetAutomationEnabled`, through `dlsym`), which can vanish in any iOS release. If you copy that, the harness fails the test when the switch is not found, never returning an empty word list that silently passes `#expect(!says(…))`.
 - Interact through accessibility (`accessibilityActivate()` on the element with that label), never by setting state behind the view's back.
 - Suites are `@MainActor` and `.serialized`: one key window at a time.
 
@@ -55,7 +55,7 @@ Do not multiply every row by every other. Cover each row once, and add combinati
 
 ## Looking at the pictures
 
-After the run, open each PNG of the screens your change touched. In the hand-in, write one plain line per picture saying what it shows. That line is evidence, not a verdict. A picture that contradicts its assertions (blank, clipped, the wrong screen) is a failure to fix, even when the test passed. A model's opinion of a picture is never the gate.
+After the run, open each PNG of the screens your change touched. In the hand-in, write one plain line per picture saying what it shows. A picture that contradicts its assertions (blank, clipped, the wrong screen) is a failure to fix, even when the test passed. A model's opinion of a picture is never the gate.
 
 ## Off the simulator
 
@@ -69,8 +69,8 @@ The pictures then leave through the result bundle: `xcrun xcresulttool export at
 ## In the gate
 
 - Render tests that no gate runs rot. The gate runs `xcodebuild test -only-testing:<RenderTarget>` as the skill build-and-test runs xcodebuild.
-- If the render tests make the fast gate too slow, they go in the slow gate, and the fast gate keeps the package's tests (with the role ios-render-on-mac, a first pass on the Mac can stay).
-- A few XCUITest journeys belong in the slow gate too, each calling `try app.performAccessibilityAudit()` on the screens it reaches. The audit finds clipped text, Dynamic Type breakage, contrast problems and small hit regions without any reference image.
+- If the render tests make the fast gate too slow, they go in the slow gate, and the fast gate keeps the package's tests (with the role ios-render-on-mac, a Mac first pass can stay).
+- A few XCUITest journeys belong in the slow gate too, each calling `try app.performAccessibilityAudit()` on the screens it reaches. The audit finds clipped text, Dynamic Type breakage, poor contrast and small hit regions with no reference image.
 
 ## Reference-image snapshots (only when the repo opts in)
 

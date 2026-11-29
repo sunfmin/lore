@@ -35,10 +35,6 @@
       "scan.sh"
     ]
   },
-  "roles/ios-app-coder/skills/render-screens/SKILL.md": {
-    "bytes": 6258,
-    "measurements": 1
-  },
   "roles/ios-app-coder/skills/shape-an-app/SKILL.md": {
     "pointers": [
       "project.yml"
