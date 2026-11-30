@@ -13,7 +13,7 @@ description: "Use when an iOS app runs models or processes the photo library: co
   - Never run them through ONNX Runtime's CoreMLExecutionProvider: the graph splits into hundreds of partitions, runs 3-10x slower and fails above batch 1.
 - **Loading.** Use `MLModel.load(contentsOf:configuration:)` asynchronously, once, from a directory passed in (downloaded assets, not the bundle, when the spec says so). Compile once with `MLModel.compileModel(at:)` and keep the `.mlmodelc` by model version. Release the model on a memory warning or when the background task ends. A missing or corrupt model is an error the caller shows, never a crash.
 - **Compute units.** Choose them deliberately (`.cpuAndNeuralEngine` for encoders, `.cpuOnly` in tests). Check where operations actually land with `MLComputePlan` before claiming the Neural Engine runs them.
-- **Tokenizers.** A tokenizer read from a large `tokenizer.json` can cost hundreds of MiB of peak memory (a 256k-vocabulary one measured 298 MiB). That is fine in the app's foreground process, but never in an extension.
+- **Tokenizers.** A tokenizer read from a large `tokenizer.json` can cost hundreds of MiB of peak memory. That is fine in the app's foreground process, but never in an extension.
 
 ## Vision
 
@@ -24,7 +24,7 @@ description: "Use when an iOS app runs models or processes the photo library: co
 ## PhotoKit
 
 - Ask for the least access that works (`PhotosPicker` when the app doesn't need the library). Handle `.limited` as a normal state.
-- Never decode full resolution to index: request a sized image, or downsample with `CGImageSource` and `kCGImageSourceThumbnailMaxPixelSize`. A 48 MP photo is over 200 MB decoded. Process a bounded number at a time.
+- Never decode full resolution to index: request a sized image, or downsample with `CGImageSource` and `kCGImageSourceThumbnailMaxPixelSize`. A full-resolution photo decodes to hundreds of MB. Process a bounded number at a time.
 - Index incrementally from `PHPhotoLibraryChangeObserver` and persistent change tokens. Store the progress so a kill or an expiration resumes, never restarts.
 
 ## Background processing
