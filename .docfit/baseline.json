@@ -41,14 +41,12 @@
     ]
   },
   "roles/ios-device-runner/skills/run-on-a-device/SKILL.md": {
-    "bytes": 6561,
-    "measurements": 1,
+    "bytes": 6554,
     "pointers": [
       "manifest.json"
     ]
   },
   "roles/ios-on-device-ml/skills/on-device-ml/SKILL.md": {
-    "measurements": 2,
     "pointers": [
       "tokenizer.json"
     ]
