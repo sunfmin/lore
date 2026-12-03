@@ -10,11 +10,16 @@ The owner says "start a new project" or "make a new repo": set it up whole, with
 ## Steps
 
 1. **Repository.** One the owner names is used as it is. Otherwise `gh repo create <owner>/<name> --private --clone` into `~/Developments/<name>`, named as the owner said, public only when they said so.
+
+   **A Rust CLI** is set up by `agent-cli new` (read `agent-cli new --help` first): it writes the workspace, gate.sh, verify.sh, factorium.toml with `[gate]`, `[idle]` and `[cut]`, the three fits adopted, CI, packaging/release.sh and rolesmith.toml, and makes no outward call.
+
+   It writes only into a directory that is missing or empty and runs `git init` itself, so create the repository without `--clone`, run `agent-cli new <name> --dir <checkout>`, then `git -C <checkout> remote add origin <the repo's URL>`. Do each finding it answers, by its fix. Steps 2 and 3 are then done; go on at step 4. Every other stack takes steps 2 and 3.
+
 2. **Gate.** `gate.sh` runs the checks the stack can run today (the coding role of that stack says which). `factorium.toml` has `[gate]` with `fast = "./gate.sh"` and its limit, and `regenerated` listing the fits' baselines.
 
    `slow` holds only what the fast gate lacks: release builds, `truefit model` and its traces, simulator runs. A repo with nothing more leaves `slow` out; never `slow = "./gate.sh"`, and never a slow script that calls `./gate.sh`, since a promotion whose tip a landing gated green runs only the slow steps. With slow steps, `slow` names their script and its limit.
 
-   **A Homebrew project's release.** The repo is public (the tap's workflow checks it out). It holds no signing secret and no release workflow: the Developer ID identity and the notary key live only in sunfmin/homebrew-tap, and only its `release` workflow signs, notarizes and publishes. The repo's packaging/release.sh (a path in the new repo, not here) has two commands:
+   **A Homebrew project's release**, for every stack but a Rust CLI, whose packaging/release.sh `agent-cli new` writes (`agent-cli help release`). The repo is public (the tap's workflow checks it out). It holds no signing secret and no release workflow: the Developer ID identity and the notary key live only in sunfmin/homebrew-tap, and only its `release` workflow signs, notarizes and publishes. The repo's packaging/release.sh (a path in the new repo, not here) has two commands:
    - `build <vX.Y.Z> <outdir>`, which the tap's workflow runs on its macOS runner at the tag: builds `aarch64-apple-darwin` and `x86_64-apple-darwin` in release mode, checks each binary prints the tag's version, `lipo -create`s one universal binary into `<outdir>`, and writes `<outdir>/<repo>.rb`, the formula with `@URL@` and `@SHA256@` where the tap fills in the release asset. Other platforms the project's own ADR names are built and published beside it, by the repo, unsigned.
    - `cut <version>`, `[cut]`'s one step (`steps = ["packaging/release.sh cut $FACTORIUM_VERSION"]`, `formula = "sunfmin/tap/<repo>"`): writes the version where the build reads it, commits, tags `v<version>`, pushes the tag, runs `gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=<repo> -f tag=v<version>`, finds that run and waits for it within `[cut] limit`; a failed or unfinished run fails the cut and deletes the tag it pushed, local and remote.
 

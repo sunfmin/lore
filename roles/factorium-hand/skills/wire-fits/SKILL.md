@@ -5,6 +5,8 @@ description: "Use when setting up a repo factorium runs, or when a repo's gate o
 
 # Wiring the fits into a repo
 
+A new Rust CLI gets its fits from `agent-cli new` (the skill new-repo); these steps are for every other repo.
+
 Every repo factorium runs has all three fits, each in the stages below. A fit's `--help` is the manual for its part. This skill holds only how the fits sit together in a repo.
 
 ## The stages
