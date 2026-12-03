@@ -6,7 +6,7 @@ programs = ["agent-cli", "rustup", "flux-toolchain"]
 name = "agent-cli"
 url = "https://github.com/sunfmin/agent-cli"
 path = "skills/agent-cli"
-rev = "f506df826a97b2fd834e1d65b9057001a6a6e796"
+rev = "89875f06e5091e7d343efadc83a8cddceb1da32e"
 
 [match]
 contains = [{ file = "Cargo.toml", text = "clap" }]
