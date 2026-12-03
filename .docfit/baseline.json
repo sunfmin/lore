@@ -41,7 +41,6 @@
     ]
   },
   "roles/ios-device-runner/skills/run-on-a-device/SKILL.md": {
-    "bytes": 6554,
     "pointers": [
       "manifest.json"
     ]
