@@ -15,10 +15,6 @@
 "roles/ios-on-device-ml/skills/on-device-ml/SKILL.md" = "skill"
 "roles/ios-render-on-mac/skills/render-on-the-mac/SKILL.md" = "skill"
 "roles/rust-cli-coder/skills/hand-in/SKILL.md" = "skill"
-"roles/rust-cli-coder/skills/shape-a-cli/SKILL.md" = "skill"
-"roles/rust-cli-coder/skills/test-the-binary/SKILL.md" = "skill"
-"roles/rust-cli-coder/skills/write-help/SKILL.md" = "skill"
-"roles/rust-flux-prover/skills/pass-flux/SKILL.md" = "skill"
 "roles/tech-lead/skills/new-repo/SKILL.md" = "skill"
 "roles/tech-lead/skills/roles/SKILL.md" = "skill"
 # A role's core.md is the body of its core skill, rolesmith-<role>/SKILL.md, once rolesmith syncs it.

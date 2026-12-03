@@ -1,3 +1,0 @@
-[[prohibition]]
-rule = "Never add `#[flux::trusted]` or `#[flux::ignore]`"
-why = "An exempted function is unproved while the gate's count says otherwise."
