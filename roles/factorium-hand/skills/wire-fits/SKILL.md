@@ -38,4 +38,10 @@ A check goes in the cheapest stage that still catches what it guards before it c
    ```
 
    with a `limit` that covers the sample's mutant runs. idle files what it finds as issues of the repo, so the debt each fit's baseline holds becomes work.
-5. **Done**: `./gate.sh` is green, `slimfit doctor` has no finding, `truefit next --all` and `docfit next --all` answer, and `slimfit.toml`, `.slimfit/baseline.json`, `truefit.toml`, `.truefit/`, `docfit.toml` and `.docfit/baseline.json` are committed with the gate change.
+5. **CI.** A CI workflow that runs `./gate.sh` off the host installs each fit `gate.sh` runs before it, or the gate fails with `docfit: not found`. In that workflow:
+   - run on a macOS runner (`macos-15`): the fits ship for macOS only;
+   - pin the tap at one commit, `TAP_REV` in `env`, the one place the fits' versions move;
+   - with `HOMEBREW_NO_AUTO_UPDATE=1` and `HOMEBREW_NO_INSTALL_FROM_API=1`: `brew tap sunfmin/tap`, then `git -C "$(brew --repo sunfmin/tap)" fetch -q origin "$TAP_REV"` and `checkout -q "$TAP_REV"`;
+   - `brew install sunfmin/tap/<fit>` for each fit `gate.sh` runs, and print each `<fit> --version`;
+   - then `./gate.sh`. Check out with `fetch-depth: 0` and run `git remote set-head origin --auto`: slimfit and truefit take a change against its merge base with `origin/HEAD`.
+6. **Done**: `./gate.sh` is green, `slimfit doctor` has no finding, `truefit next --all` and `docfit next --all` answer, and `slimfit.toml`, `.slimfit/baseline.json`, `truefit.toml`, `.truefit/`, `docfit.toml` and `.docfit/baseline.json` are committed with the gate change.
