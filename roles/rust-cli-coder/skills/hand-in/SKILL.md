@@ -1,6 +1,6 @@
 ---
 name: hand-in
-description: "Use before handing in a change to a Rust CLI: the gate and the checks of what changed, the README, the checklist of the agent-cli rules, and a change that comes back."
+description: "Use before handing in a change to a Rust CLI: the gate and the checks of what changed, the README, agent-cli's checklist, and a change that comes back."
 ---
 
 # Handing the work in
@@ -21,11 +21,8 @@ The gate's `docfit check` holds the README to its kind and budget. Beyond that: 
 
 ## Before you hand in
 
-Every rule of the skill agent-cli holds where the repo keeps it, and:
+Each item of `agent-cli help checklist` holds where the repo keeps that rule, and:
 
-- [ ] An agent that never saw the tool runs its first command from `--help` and that command's `--help` alone
-- [ ] Every refusal has a test asserting its fix
-- [ ] Killing it mid-run and running it again loses nothing
 - [ ] The checks of the Green gate above are green, its `docfit check` among them
 - [ ] Each acceptance criterion kept as written, its command and what it printed the evidence. One that cannot pass as written, or a constraint you would depart from, is escalated first, never settled by a decision record alone
 - [ ] Nothing built committed: a new repo's `.gitignore` holds `/target` before its first commit
@@ -39,4 +36,4 @@ Every rule of the skill agent-cli holds where the repo keeps it, and:
 
 ## The hand-in
 
-It names any departure from the agent-cli rules and the decision that records it; each criterion's evidence is a command and what it printed.
+It names any departure from agent-cli's rules and the decision that records it; each criterion's evidence is a command and what it printed.

@@ -55,29 +55,9 @@
       "manifest.json"
     ]
   },
-  "roles/rust-cli-coder/core.md": {
-    "pointers": [
-      "Cargo.toml"
-    ]
-  },
   "roles/rust-cli-coder/skills/hand-in/SKILL.md": {
     "pointers": [
       "Cargo.lock"
-    ]
-  },
-  "roles/rust-cli-coder/skills/test-the-binary/SKILL.md": {
-    "pointers": [
-      "Cargo.lock"
-    ]
-  },
-  "roles/rust-flux-prover/core.md": {
-    "pointers": [
-      "verify.sh"
-    ]
-  },
-  "roles/rust-flux-prover/skills/pass-flux/SKILL.md": {
-    "pointers": [
-      "verify.sh"
     ]
   },
   "roles/tech-lead/core.md": {
