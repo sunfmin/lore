@@ -61,7 +61,7 @@ The phone must be paired to the host that runs steps 2 and 3. Xcode's "Connect v
 
 ## Pictures from a phone
 
-The test bundle runs in the app's sandbox on the phone. The harness writes and attaches its pictures as the skill render-screens of ios-app-coder says under "Off the simulator", and they leave through the result bundle (step 4).
+The test bundle runs in the app's sandbox on the phone. The harness writes and attaches its pictures as `agent-xcode help render` says under "Off the simulator", and they leave through the result bundle (step 4).
 
 ## What to report
 

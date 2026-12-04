@@ -20,7 +20,7 @@ xcodebuild test -project <App.xcodeproj> -scheme <Scheme> \
 
 ## Getting the pictures out
 
-On the Mac the app runs in a sandbox. The harness writes and attaches its pictures, and they leave through the result bundle, as the skill render-screens says under "Off the simulator". In the export, `manifest.json` maps each file to its test and name.
+On the Mac the app runs in a sandbox. The harness writes and attaches its pictures, and they leave through the result bundle, as `agent-xcode help render` says under "Off the simulator". In the export, `manifest.json` maps each file to its test and name.
 
 ## What only the simulator shows
 

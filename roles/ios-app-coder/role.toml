@@ -1,7 +1,13 @@
-description = "Builds and changes iOS apps in Swift and SwiftUI: logic in a host-testable package, proved through the repo's gate"
+description = "Builds and changes apps for Apple's platforms (iOS, iPadOS, macOS) in Swift, the agent-xcode way: logic in a host-testable package, proved through the repo's gate"
 requires = ["coder"]
-programs = ["xcodegen"]
+programs = ["agent-xcode", "xcodegen"]
+
+[[skill]]
+name = "agent-xcode"
+url = "https://github.com/sunfmin/agent-xcode"
+path = "skills/agent-xcode"
+rev = "0bbdcbc81f5298f0230fe088c5b2febf793877fb"
 
 [match]
 files = ["*.xcodeproj", "*.xcworkspace"]
-contains = [{ file = "Package.swift", text = ".iOS(" }]
+contains = [{ file = "Package.swift", text = ".iOS(" }, { file = "Package.swift", text = ".macOS(" }]
