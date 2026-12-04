@@ -16,7 +16,7 @@ Run it from the checkout the pictures came from: the project and the branch are 
 
 ## What it uploads, and as what
 
-- A directory with a `manifest.json`, as `xcrun xcresulttool export attachments --path <bundle.xcresult> --output-path <dir>` writes it: each PNG it lists, named as the test named the attachment (`counter_0_<UUID>.png` goes up as `counter`).
+- A directory with a manifest.json, as `xcrun xcresulttool export attachments --path <bundle.xcresult> --output-path <dir>` writes it: each PNG it lists, named as the test named the attachment (`counter_0_<UUID>.png` goes up as `counter`).
 - Any other directory: each `*.png` in it, named by its file name without `.png`.
 - Project: the git repo's name (its `origin` remote, else its top directory), or `--project`. A project VRT lacks is made with the admin login, its main branch the repo's default.
 - Branch: the current git branch, or `--branch`. VRT compares a picture with the last approved one of the same name on the project's main branch.
