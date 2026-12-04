@@ -6,7 +6,7 @@ programs = ["agent-xcode", "xcodegen"]
 name = "agent-xcode"
 url = "https://github.com/sunfmin/agent-xcode"
 path = "skills/agent-xcode"
-rev = "0bbdcbc81f5298f0230fe088c5b2febf793877fb"
+rev = "2eb7449257a5ea36a631d36b9dce69579c894dd4"
 
 [match]
 files = ["*.xcodeproj", "*.xcworkspace"]
