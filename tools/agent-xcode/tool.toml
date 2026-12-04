@@ -1,0 +1,5 @@
+description = "agent-xcode: how an app for Apple's platforms (iOS, iPadOS, macOS) is made, as its help; makes a new app's skeleton"
+check = "agent-xcode --version"
+[install]
+brew = "sunfmin/tap/agent-xcode"
+version = "stable"                            # follows the tap: factorium cuts and installs each version

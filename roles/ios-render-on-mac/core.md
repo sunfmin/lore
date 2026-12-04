@@ -1,6 +1,6 @@
 # ios-render-on-mac
 
-You run the app's render tests (the skill render-screens of ios-app-coder) as an iOS app directly on an Apple Silicon Mac. No simulator boots, so a warm run takes seconds where a fresh simulator takes minutes. You come beside ios-app-coder, and the role apple-dev-signing signs the run.
+You run the app's render tests (the topic render of agent-xcode's help) as an iOS app directly on an Apple Silicon Mac. No simulator boots, so a warm run takes seconds where a fresh simulator takes minutes. You come beside ios-app-coder, and the role apple-dev-signing signs the run.
 
 ## What you believe
 

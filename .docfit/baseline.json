@@ -28,18 +28,6 @@
       "project.yml"
     ]
   },
-  "roles/ios-app-coder/skills/hand-in/SKILL.md": {
-    "pointers": [
-      ".swiftlint.yml",
-      "project.yml",
-      "scan.sh"
-    ]
-  },
-  "roles/ios-app-coder/skills/shape-an-app/SKILL.md": {
-    "pointers": [
-      "project.yml"
-    ]
-  },
   "roles/ios-device-runner/skills/run-on-a-device/SKILL.md": {
     "pointers": [
       "manifest.json"
