@@ -8,7 +8,6 @@
 "roles/ios-device-runner/skills/run-on-a-device/SKILL.md" = "skill"
 "roles/ios-on-device-ml/skills/on-device-ml/SKILL.md" = "skill"
 "roles/ios-render-on-mac/skills/render-on-the-mac/SKILL.md" = "skill"
-"roles/picture-uploader/skills/upload-pictures/SKILL.md" = "skill"
 "roles/rust-cli-coder/skills/hand-in/SKILL.md" = "skill"
 "roles/screen-designer/skills/redesign-screens/SKILL.md" = "skill"
 "roles/tech-lead/skills/new-repo/SKILL.md" = "skill"
