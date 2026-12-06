@@ -1,2 +1,0 @@
-description = "Uploads the pictures a run made (render-test PNGs, a result bundle's attachments) to the team's Visual Regression Tracker as one build, at hand-in; added beside the roles that make pictures"
-services = ["vrt"]

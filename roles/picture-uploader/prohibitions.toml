@@ -1,7 +1,0 @@
-[[prohibition]]
-rule = "Never upload the pictures of a run that read a person's real data (their photos, contacts, messages on a phone), unless the issue says they may be uploaded"
-why = "Everyone with a VRT account sees what is uploaded, and a person's own data is not theirs to see."
-
-[[prohibition]]
-rule = "Never make an upload, or the VRT server being up, a step of a gate"
-why = "A gate must not go red because an outside server is down or slow; the upload is part of the hand-in."
