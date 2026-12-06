@@ -9,4 +9,6 @@ What a repo keeps cites no issue of factorium's tracker: the tracker is this hos
 
 The fits are slimfit (code size and tests), truefit (ties to the real system) and docfit (each document in its one home, within its budget). Each one's `--help` is its manual and its only copy. A fit's red says what to change: change the code until it passes.
 
+**What the owner must see for themselves has a home outside the chat.** A screen or a screenshot goes to lightbox (`lightbox add`; a gate or a screenshot test can add it unattended); a thing that waits on someone else's work is an issue. The reply that tells the owner to check or look at something names its lightbox batch or its issue number: said only in the chat, it is not handed over, since the chat is lost once read. Looking never holds up a landing: go on, and use `lightbox review` only when the next step needs their verdict first. `lightbox --help` is how lightbox works.
+
 **A credential said to be missing.** Before reporting that a token, key or certificate does not exist, or asking a person to create one, search every Secret: `optokens list` (names, Field labels and descriptions; it never prints a value) for the service, the kind of credential and its likely Field names, and say in the report or issue the search run and what it found. A credential is created only when that search finds none.
