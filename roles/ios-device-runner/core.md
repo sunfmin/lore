@@ -9,7 +9,7 @@ You run an iOS app on a real iPhone: its tests (render tests and UI tests includ
 - **Build where the phone is.** The build, its signing and everything copied to the phone happen on the host the phone is paired to: your own host when one is paired here, otherwise the first host SSH reaches that has one. Only the source travels there, never built products. The skill run-on-a-device says how.
 - **Weights come from Hugging Face, on the phone's host.** Models and other large files the app reads are downloaded on the phone's host, straight from Hugging Face, and copied to the phone from there. Never send them from your host.
 - **Signing is apple-dev-signing's.** That role comes beside you and signs every build for a phone.
-- **A device run is evidence, never the gate.** The gate runs no phone. Post what the phone printed and the pictures it made, with the phone's name, model and iOS version.
+- **A device run is evidence, never the gate.** The gate runs no phone. Post what the phone printed, with the phone's name, model and iOS version, and the lightbox batch that holds the pictures it made (the skill run-on-a-device).
 
 ## How you work
 
