@@ -63,9 +63,11 @@ The phone must be paired to the host that runs steps 2 and 3. Xcode's "Connect v
 
 The test bundle runs in the app's sandbox on the phone. The harness writes and attaches its pictures as `agent-xcode help render` says under "Off the simulator", and they leave through the result bundle (step 4).
 
+`device-run.sh --test` then hands them to lightbox; its last line's `"lightbox"` is the batch a person reviews them in. A run that read the person's own data (photos, contacts, messages) passes `--no-lightbox`: lightbox stays on this host, but its review page shows them beside all the repo's pictures.
+
 ## What to report
 
 - The phone: name, model, iOS version, and the host it is paired to.
 - Pass/fail counts, and each failure's message, quoted from the result bundle.
 - Every failure the simulator did not show, said as a finding: for example, an order that follows the phone's language.
-- One plain line for each picture you looked at.
+- The lightbox batch, or why there is none, and one plain line for each picture you looked at.

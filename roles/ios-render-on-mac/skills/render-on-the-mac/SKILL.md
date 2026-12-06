@@ -22,6 +22,14 @@ xcodebuild test -project <App.xcodeproj> -scheme <Scheme> \
 
 On the Mac the app runs in a sandbox. The harness writes and attaches its pictures, and they leave through the result bundle, as `agent-xcode help render` says under "Off the simulator". In the export, `manifest.json` maps each file to its test and name.
 
+Name each picture as the test named it, as the agent-xcode gate does (`agent-xcode help render`, "In the gate"): copy it into a directory of the repo under its `suggestedHumanReadableName` without xcresulttool's `_<n>_<UUID>` suffix, and of the lightbox.json attachments keep the one naming the most pictures. Then hand the directory to lightbox:
+
+```sh
+lightbox add --submitter "render-on-the-mac" <that directory>
+```
+
+Its answer's `batch` is where a person looks at the pictures and every earlier version of each; report that number instead of pasting the pictures. Without lightbox on the PATH, or when it refuses them, say so in one line and go on: the run is no worse for it.
+
 ## What only the simulator shows
 
 - **Dynamic Type.** `.dynamicTypeSize(.accessibility5)` draws at the default size, and the text-size checks still pass. On the Mac a text-size test proves nothing. Mark it `.disabled(if: ProcessInfo.processInfo.isiOSAppOnMac, "Dynamic Type sizes do not apply on the Mac")` so it reports itself skipped.
