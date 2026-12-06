@@ -1,0 +1,7 @@
+[[prohibition]]
+rule = "Never add a third-party UI dependency (a package of controls, fonts, animations or themes) without an issue of its own for it"
+why = "A dependency is code the app ships and maintains for good; whether to take it on is a decision, not a side effect of a redesign."
+
+[[prohibition]]
+rule = "Never change a screen that no render test draws"
+why = "Proof is pictures: a screen the render tests do not draw changes unseen, and nobody can review it."

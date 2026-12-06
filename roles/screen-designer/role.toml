@@ -1,0 +1,7 @@
+description = "Gives an app's screens a deliberate visual design and proves it in render pictures; added beside the platform's coder role (ios-app-coder for an Apple app)"
+
+[[skill]]
+name = "frontend-design"
+url = "https://github.com/anthropics/claude-plugins-official"
+path = "plugins/frontend-design/skills/frontend-design"
+rev = "44490cccaf6d9f82fdeec9416fbf7c9bd72575dc"

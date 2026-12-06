@@ -10,6 +10,7 @@
 "roles/ios-render-on-mac/skills/render-on-the-mac/SKILL.md" = "skill"
 "roles/picture-uploader/skills/upload-pictures/SKILL.md" = "skill"
 "roles/rust-cli-coder/skills/hand-in/SKILL.md" = "skill"
+"roles/screen-designer/skills/redesign-screens/SKILL.md" = "skill"
 "roles/tech-lead/skills/new-repo/SKILL.md" = "skill"
 "roles/tech-lead/skills/roles/SKILL.md" = "skill"
 # A role's core.md is the body of its core skill, rolesmith-<role>/SKILL.md, once rolesmith syncs it.
