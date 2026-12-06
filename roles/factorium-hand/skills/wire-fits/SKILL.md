@@ -1,6 +1,6 @@
 ---
 name: wire-fits
-description: "Use when setting up a repo factorium runs, or when a repo's gate or [idle] lacks slimfit, truefit or docfit: put each fit in the stage it belongs to, adopted with its own init, so the repo needs no sibling read for how."
+description: "Use when setting up a repo factorium runs, or when a repo's gate or [idle] lacks slimfit, truefit, docfit or lightbox: put each fit in the stage it belongs to, adopted with its own init, so the repo needs no sibling read for how."
 ---
 
 # Wiring the fits into a repo
@@ -42,10 +42,11 @@ A check goes in the cheapest stage that still catches what it guards before it c
    ```
 
    with a `limit` that covers the sample's mutant runs. idle files what it finds as issues of the repo, so the debt each fit's baseline holds becomes work.
-5. **CI.** A CI workflow that runs `./gate.sh` off the host installs each fit `gate.sh` runs before it, or the gate fails with `docfit: not found`. In that workflow:
+5. **lightbox**, in a repo with screens (an app, web pages, generated pictures). After its screenshot or render tests draw, the gate runs `lightbox add --submitter "<repo> gate" <their directory>`, the test writing lightbox's manifest beside the pictures (`lightbox add --help`). Without lightbox on the PATH, or when it refuses, the gate prints one line and goes on, its exit unchanged (`agent-xcode help render`; imealagent's gate.sh does it). A repo with screens and no screenshot test gets one first.
+6. **CI.** A CI workflow that runs `./gate.sh` off the host installs each fit `gate.sh` runs before it, or the gate fails with `docfit: not found`. In that workflow:
    - run on a macOS runner (`macos-15`): the fits ship for macOS only;
    - pin the tap at one commit, `TAP_REV` in `env`, the one place the fits' versions move;
    - with `HOMEBREW_NO_AUTO_UPDATE=1` and `HOMEBREW_NO_INSTALL_FROM_API=1`: `brew tap sunfmin/tap`, then `git -C "$(brew --repo sunfmin/tap)" fetch -q origin "$TAP_REV"` and `checkout -q "$TAP_REV"`;
    - `brew install sunfmin/tap/<fit>` for each fit `gate.sh` runs, and print each `<fit> --version`;
    - then `./gate.sh`. Check out with `fetch-depth: 0` and run `git remote set-head origin --auto`: slimfit and truefit take a change against its merge base with `origin/HEAD`.
-6. **Done**: `./gate.sh` is green, `slimfit doctor` has no finding, `truefit next --all` and `docfit next --all` answer, and `slimfit.toml`, `.slimfit/baseline.json`, `truefit.toml`, `.truefit/`, `docfit.toml` and `.docfit/baseline.json` are committed with the gate change.
+7. **Done**: `./gate.sh` is green, a repo with screens hands its pictures to lightbox, `slimfit doctor` has no finding, `truefit next --all` and `docfit next --all` answer, and `slimfit.toml`, `.slimfit/baseline.json`, `truefit.toml`, `.truefit/`, `docfit.toml` and `.docfit/baseline.json` are committed with the gate change.
