@@ -19,4 +19,4 @@ A worker's roles are one directory per combination, `~/.local/share/roles/<dir>/
 ## Pointing factorium at a role
 
 - A checkout whose work is mostly of one kind gets a default role: `factorium checkout edit --help`.
-- An issue whose work is of another kind names its own, `--role` of `factorium issue add` or `factorium issue edit`. Choose by the work the issue does, not by the stage it belongs to. `factorium issue show` answers `role_from`: the issue or its checkout.
+- An issue whose work is of another kind names its own, `--role` of `factorium issue add` or `factorium issue edit`. Choose by the work the issue does, not by the stage it belongs to. Whose role an issue has: `factorium issue show --help`.

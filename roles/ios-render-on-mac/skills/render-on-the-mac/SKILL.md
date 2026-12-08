@@ -20,13 +20,7 @@ xcodebuild test -project <App.xcodeproj> -scheme <Scheme> \
 
 ## Getting the pictures out
 
-On the Mac the app runs in a sandbox, so its pictures leave through the result bundle: `agent-xcode help render`, "Off the simulator".
-
-Copy each into a directory of the repo, named as the agent-xcode gate names it (the same topic, "Looking at the pictures"): its `suggestedHumanReadableName` without xcresulttool's `_<n>_<UUID>` suffix. Of the lightbox.json attachments keep the one that section says. Then hand the directory to lightbox:
-
-```sh
-lightbox add --submitter "render-on-the-mac" <that directory>
-```
+On the Mac the app runs in a sandbox, so its pictures leave through the result bundle: take the steps of `agent-xcode help render`, "Off the simulator", through its `lightbox add`, with `--submitter "render-on-the-mac"`.
 
 Report its answer's `batch` instead of pasting the pictures. Without lightbox on the PATH, or when it refuses them, say so in one line and go on: the run is no worse for it.
 

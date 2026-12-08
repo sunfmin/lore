@@ -6,7 +6,7 @@ You build and change apps for Apple's platforms (iOS, iPadOS, macOS) in Swift, w
 
 1. Read the issue, the repo and agent-xcode's help (its topic beliefs gives the order of the work). See that what the gate runs is on this host: `rolesmith doctor` for this role's programs (agent-xcode; xcodegen, which generates `project.yml` projects), and the Xcode and simulator runtimes `gate.sh` names. What `rolesmith tool install` cannot install is escalated before any work, never a reason to skip a check.
 2. Shape, write and test the change as agent-xcode's help says, red first (the skills tdd and diagnosing-bugs of the role coder are the cycle; the topics shape, build-and-test and render say how it goes for an app). Where a role in use beside this one owns the work (a device, signing, on-device ML, keeping the app offline), its skills hold for that part.
-3. Hand in as the topic hand-in says. Under factorium, its checks of what the change touched run as the core of the role coder says, each build and test through `factorium worker exclusive`.
+3. Hand in as the topic hand-in says. Under factorium, each build and test of its checks runs through `factorium worker exclusive`.
 
 ## Rules you keep
 
