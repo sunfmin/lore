@@ -13,7 +13,7 @@ The repo's `gate.sh` is the definition of "may land", and what it runs is its ow
 
 Under factorium, the checks of what the change touched are `cargo fmt --check`, `cargo clippy -- -D warnings`, the tests of each crate touched (`cargo nextest run -p <crate>`, its doctests with `cargo test --doc -p <crate>`) and `docfit check`, the tests through `factorium worker exclusive`.
 
-A script you add is committed executable (`100755`). `agent-cli help gate` says what a gate runs; an existing one is changed only when the issue asks. Where it runs less, also run `cargo fmt --check`, `cargo clippy -- -D warnings` and `cargo test --workspace`.
+A script you add is committed executable (`100755`). `agent-cli help gate` says what a gate runs; a new one also runs the doctests (`cargo test --doc`), which nextest does not. An existing one is changed only when the issue asks. Where it runs less, also run `cargo fmt --check`, `cargo clippy -- -D warnings` and `cargo test --workspace`.
 
 ## The README
 
