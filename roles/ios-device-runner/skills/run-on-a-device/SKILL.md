@@ -61,7 +61,7 @@ The phone must be paired to the host that runs steps 2 and 3. Xcode's "Connect v
 
 ## Pictures from a phone
 
-The pictures leave through the result bundle (step 4): `agent-xcode help render`, "Off the simulator". `device-run.sh --test` then hands them to lightbox (its `--help`). A run that read the person's own data (photos, contacts, messages) passes `--no-lightbox`: lightbox stays on this host, but its review page shows them beside all the repo's pictures.
+The pictures leave through the result bundle (step 4): `agent-xcode help render`, "Off the simulator". `device-run.sh --test` then hands them to lightbox (its `--help`). A run that read the person's own data (photos, contacts, messages) takes `--no-lightbox`: lightbox stays on this host, but its browse pages show them beside all the repo's pictures.
 
 ## What to report
 
