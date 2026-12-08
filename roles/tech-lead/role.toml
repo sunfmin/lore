@@ -18,9 +18,3 @@ name = "domain-modeling"
 url = "https://github.com/mattpocock/skills"
 path = "skills/engineering/domain-modeling"
 rev = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
-
-[[skill]]
-name = "to-tickets"
-url = "https://github.com/mattpocock/skills"
-path = "skills/engineering/to-tickets"
-rev = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"

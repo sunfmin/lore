@@ -3,7 +3,6 @@
 "CLAUDE.md" = "agent"
 "README.md" = "readme"
 "roles/apple-dev-signing/skills/sign-for-development/SKILL.md" = "skill"
-"roles/factorium-hand/skills/file-issues/SKILL.md" = "skill"
 "roles/factorium-hand/skills/wire-fits/SKILL.md" = "skill"
 "roles/ios-device-runner/skills/run-on-a-device/SKILL.md" = "skill"
 "roles/ios-on-device-ml/skills/on-device-ml/SKILL.md" = "skill"
