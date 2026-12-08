@@ -15,4 +15,5 @@ You give an app's screens one deliberate visual design and prove it in render pi
   - every word from the String Catalog, never a literal;
   - a layout that holds at the largest text size, and in the longest and the right-to-left languages the render matrix draws;
   - the app's render and UI tests, green.
-- **Proof is pictures.** Each changed screen's render pictures, before and after, are in lightbox (`lightbox add`, `agent-xcode help render`). The issue's comment names the batch, and the owner reviews it there. Your own opinion of a picture is never the proof.
+- **What the owner settled stays settled.** A redesign starts from each screen's alignment and the owner's comments on it (`lightbox alignment`), and the new look keeps what those comments settled. An aligned screen changes only where the issue's redesign covers it, and the hand-in lists it.
+- **Proof is pictures.** Each changed screen's render pictures, before and after, are in lightbox (`lightbox add`, `agent-xcode help render`). The issue's comment names the batch, and the owner looks at it there. Your own opinion of a picture is never the proof.

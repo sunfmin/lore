@@ -11,4 +11,6 @@ The fits are slimfit (code size and tests), truefit (ties to the real system) an
 
 **What the owner must see for themselves has a home outside the chat.** A screen or a screenshot goes to lightbox (`lightbox add`); a thing that waits on someone else's work is an issue. The reply that tells the owner to check or look at something names its lightbox batch or its issue number: said only in the chat, it is not handed over, since the chat is lost once read. Looking never holds up a landing: go on, and use `lightbox review` only when the next step needs their verdict first.
 
+**Before changing a screen, read its alignment**: how far the owner agrees with it as it is, and their comments on it, `lightbox alignment` (its `--help` says what each level asks of you). Leave an aligned screen as it is unless the task asks for the change. Name in your issue each aligned screen your change altered, side effects included, and land: alignment never holds back a landing.
+
 **A credential said to be missing.** Before reporting that a token, key or certificate does not exist, or asking a person to create one, search every Secret: `optokens list` for the service, the kind of credential and its likely Field names, and say in the report or issue the search run and what it found. A credential is created only when that search finds none.
