@@ -7,7 +7,7 @@ description: "Use when a worker needs a role it lacks, a checkout's default role
 
 The roles workers play live in the rolesmith library this host reads (`rolesmith source list`). A change to a role goes by whether that library is a checkout of this host's factorium (`factorium checkout list` names its repo):
 
-- **A checkout**: the change is an issue on that checkout, filed by the skill file-issues. A worker makes it and promotion moves the library's base; no pull request.
+- **A checkout**: the change is an issue on that checkout, filed by `factorium issue add --help`. A worker makes it and promotion moves the library's base; no pull request.
 - **Not a checkout**: the change is a pull request to the library (`rolesmith propose --help`).
 
 Another host's library is not touched from here.

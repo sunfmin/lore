@@ -11,15 +11,9 @@
       "GLOSSARY.md"
     ]
   },
-  "roles/factorium-hand/skills/file-issues/SKILL.md": {
-    "pointers": [
-      "GLOSSARY.md"
-    ]
-  },
   "roles/factorium-hand/skills/wire-fits/SKILL.md": {
     "pointers": [
       ".slimfit/baseline.json",
-      "slimfit.toml",
       "truefit.toml"
     ]
   },
@@ -28,19 +22,9 @@
       "project.yml"
     ]
   },
-  "roles/ios-device-runner/skills/run-on-a-device/SKILL.md": {
-    "pointers": [
-      "manifest.json"
-    ]
-  },
   "roles/ios-on-device-ml/skills/on-device-ml/SKILL.md": {
     "pointers": [
       "tokenizer.json"
-    ]
-  },
-  "roles/ios-render-on-mac/skills/render-on-the-mac/SKILL.md": {
-    "pointers": [
-      "manifest.json"
     ]
   },
   "roles/rust-cli-coder/skills/hand-in/SKILL.md": {
@@ -51,11 +35,6 @@
   "roles/tech-lead/core.md": {
     "pointers": [
       "GLOSSARY.md"
-    ]
-  },
-  "roles/tech-lead/skills/roles/SKILL.md": {
-    "pointers": [
-      "rolesmith.toml"
     ]
   }
 }
