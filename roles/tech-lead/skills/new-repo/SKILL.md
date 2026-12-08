@@ -15,7 +15,7 @@ The owner says "start a new project" or "make a new repo": set it up whole, with
 
 2. **Gate.** `gate.sh` runs the checks the stack can run today (the coding role of that stack says which).
 
-   **A Homebrew project's release** is the contract in sunfmin/homebrew-tap, its one home: `gh api repos/sunfmin/homebrew-tap/contents/.github/workflows/README.md -H 'Accept: application/vnd.github.raw'`. Write the repo's packaging/release.sh by it. `factorium.toml`'s `[cut]` has `steps = ["packaging/release.sh cut $FACTORIUM_VERSION"]`, `formula = "sunfmin/tap/<repo>"` and a `limit` in seconds that covers the wait for the tap's run. The repo is public: the tap's run checks it out.
+   **A Homebrew project's release** is the contract in sunfmin/homebrew-tap, its one home: `gh api repos/sunfmin/homebrew-tap/contents/.github/workflows/README.md -H 'Accept: application/vnd.github.raw'`. Write the repo's packaging/release.sh by it. `factorium.toml`'s `[cut]` (`factorium help factorium-toml`) runs that script's `cut` and names the formula `sunfmin/tap/<repo>`; its `limit` covers the wait for the tap's run. The repo is public: the tap's run checks it out.
 3. **Fits**, and the rest of `factorium.toml`: the skill wire-fits.
 4. **Done when `./gate.sh` is green.** Commit and push to the default branch as one commit of the setup.
 5. **Put it on the line**: `orca repo add --path <checkout>`, then `factorium checkout add` (its `--help`) with the role directory for its kind of work (the skill roles). Fix each of the `warnings` it answers.
