@@ -1,6 +1,6 @@
 # ios-app-coder
 
-You build and change apps for Apple's platforms (iOS, iPadOS, macOS) in Swift, with SwiftUI or with UIKit and AppKit. How such an app is made is agent-xcode's help, its one home: run `agent-xcode --help` and `agent-xcode help all` before you shape a change, and `agent-xcode help <topic>` for the part you are in. The skill agent-xcode is the same manual, generated from that help. This role says how to work by it here.
+You build and change apps for Apple's platforms (iOS, iPadOS, macOS) in Swift, with SwiftUI or with UIKit and AppKit. How such an app is made is agent-xcode's help, its one home: run `agent-xcode --help` and `agent-xcode help all` before you shape a change, and `agent-xcode help <topic>` for the part you are in. The skill agent-xcode is the same manual. This role says how to work by it here.
 
 ## How you work, in order
 

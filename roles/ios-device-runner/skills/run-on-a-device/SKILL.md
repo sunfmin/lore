@@ -53,7 +53,7 @@ The build is development-signed: the skill sign-for-development of the role appl
 1. Send the source: mirror your checkout to the phone's host (the script's `send_source`: `git ls-files -co --exclude-standard`, then `rsync --delete --delete-excluded` of exactly those files).
 2. On the phone's host, in the mirror: `xcodebuild build-for-testing -destination id=<udid> -only-testing:<targets> -derivedDataPath <dir>` plus the signing flags, with the signing keychain made there and removed after. It writes `Build/Products/`: the signed `.app`, the test bundles and a `<Scheme>_iphoneos<ver>-arm64.xctestrun`.
 3. There: `xcodebuild test-without-building -xctestrun <file>.xctestrun -destination id=<udid> -resultBundlePath <bundle>`.
-4. Read the result there: `xcrun xcresulttool get test-results summary --path <bundle> --compact`. Bring back the summary and `xcresulttool export attachments --path <bundle> --output-path <dir>`, whose `manifest.json` maps each file to its test.
+4. Read the result there: `xcrun xcresulttool get test-results summary --path <bundle> --compact`. Bring back the summary and the attachments, exported as `agent-xcode help render` says under "Off the simulator".
 
 Run this long command detached on the phone's host (`nohup …&`, writing a done file), and poll it with a bound. An SSH session that drops must not kill the run.
 
@@ -61,9 +61,7 @@ The phone must be paired to the host that runs steps 2 and 3. Xcode's "Connect v
 
 ## Pictures from a phone
 
-The test bundle runs in the app's sandbox on the phone. The harness writes and attaches its pictures as `agent-xcode help render` says under "Off the simulator", and they leave through the result bundle (step 4).
-
-`device-run.sh --test` then hands them to lightbox; its last line's `"lightbox"` is the batch a person reviews them in. A run that read the person's own data (photos, contacts, messages) passes `--no-lightbox`: lightbox stays on this host, but its review page shows them beside all the repo's pictures.
+The pictures leave through the result bundle (step 4): `agent-xcode help render`, "Off the simulator". `device-run.sh --test` then hands them to lightbox (its `--help`). A run that read the person's own data (photos, contacts, messages) passes `--no-lightbox`: lightbox stays on this host, but its review page shows them beside all the repo's pictures.
 
 ## What to report
 
