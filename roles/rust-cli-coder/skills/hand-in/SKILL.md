@@ -13,11 +13,11 @@ The repo's `gate.sh` is the definition of "may land", and what it runs is its ow
 
 Under factorium, the checks of what the change touched are `cargo fmt --check`, `cargo clippy -- -D warnings`, the tests of each crate touched (`cargo nextest run -p <crate>`, its doctests with `cargo test --doc -p <crate>`) and `docfit check`, the tests through `factorium worker exclusive`.
 
-A script you add is committed executable (`100755`). A new repo's gate runs the tests with `cargo nextest run`, refusing with the `brew` line when nextest is missing, and the doctests with `cargo test --doc`, which nextest does not run. An existing gate is changed only when the issue asks. Where the gate runs less, also run `cargo fmt --check`, `cargo clippy -- -D warnings` and `cargo test --workspace`.
+A script you add is committed executable (`100755`). `agent-cli help gate` says what a gate runs; an existing one is changed only when the issue asks. Where it runs less, also run `cargo fmt --check`, `cargo clippy -- -D warnings` and `cargo test --workspace`.
 
 ## The README
 
-The gate's `docfit check` holds the README to its kind and budget. Beyond that: it says how to install the tool and sends the reader to `--help` for the rest; when an install line or a requirement changes, the README changes in the same change.
+It says how to install the tool and sends the reader to `--help` for the rest; when an install line or a requirement changes, the README changes in the same change.
 
 ## Before you hand in
 
@@ -25,7 +25,7 @@ Each item of `agent-cli help checklist` holds where the repo keeps that rule, an
 
 - [ ] The checks of the Green gate above are green, its `docfit check` among them
 - [ ] Each acceptance criterion kept as written, its command and what it printed the evidence. One that cannot pass as written, or a constraint you would depart from, is escalated first, never settled by a decision record alone
-- [ ] Nothing built committed: a new repo's `.gitignore` holds `/target` before its first commit
+- [ ] Nothing built is committed
 - [ ] A new dependency is named in the hand-in with its version, licence and why no crate already in `Cargo.lock` does it
 
 ## When it comes back
