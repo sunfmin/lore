@@ -1,0 +1,3 @@
+[[prohibition]]
+rule = "Never run `moon publish`"
+why = "A module published to mooncakes cannot be taken back; a tool ships only through its repo's release process."

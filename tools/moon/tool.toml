@@ -1,0 +1,17 @@
+description = "moon: the MoonBit toolchain at the version tide-cli pins, at $HOME/.moon/bin, where a MoonBit tool's gate builds with it (tide-cli's scripts/moon-path)"
+check = '"$HOME/.moon/bin/moon" version'
+[install]
+# The official installer at the pinned toolchain, into $HOME/.moon, then `moon update` so a fresh
+# install's registry index knows the modules a moon.mod names. It runs under a HOME of its own, so
+# it edits no shell rc. Both pins are copies of tide-cli's, which is their source: `version` of its
+# .moon-version (what `moon version` prints), the installer's argument of MOONC in its
+# packaging/release.sh (the installer names a toolchain by moonc's version). When tide-cli moves
+# them, its gate goes red on the old moon until these follow; rolesmith needs a static `version`.
+script = """
+set -e
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+curl -fsSL -o "$tmp/install.sh" https://cli.moonbitlang.com/install/unix.sh
+HOME="$tmp" MOON_HOME="$HOME/.moon" bash "$tmp/install.sh" '1.0.0-rc1+3c0520448'
+PATH="$HOME/.moon/bin:$PATH" "$HOME/.moon/bin/moon" update
+"""
+version = "0.1.20261126"

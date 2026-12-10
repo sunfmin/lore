@@ -1,0 +1,5 @@
+description = "tide-cli: how a command-line tool written in MoonBit and read first by an AI agent is made, as its help; makes a new tool's skeleton"
+check = "tide-cli --version"
+[install]
+brew = "sunfmin/tap/tide-cli"
+version = "stable"                            # follows the tap: factorium cuts and installs each version
