@@ -1,0 +1,12 @@
+description = "Builds and changes MoonBit command-line tools that an AI agent reads first, the tide-cli way: pure packages proved by moon prove, a thin effect package, help as the manual, one JSON object on stdout"
+requires = ["coder"]
+programs = ["tide-cli", "moon"]
+
+[[skill]]
+name = "tide-cli"
+url = "https://github.com/sunfmin/tide-cli"
+path = "skills/tide-cli"
+rev = "9d00aeccc3f1d0c523b9758bd7648cf4af98a556"
+
+[match]
+files = ["moon.mod", "moon.mod.json"]

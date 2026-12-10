@@ -12,4 +12,4 @@ rolesmith use ios-app-coder --into claude-code
 
 On a factorium host, each promotion of `main` is cut by `cut/install-roles`: it updates this library's rolesmith source and moves every worker role directory (`~/.local/share/roles/*`) to the new `main`, and each git project that follows lore (a committed `.rolesmith-follow` naming its branch, as control's does) in a commit of rolesmith's own files pushed to that branch, one JSON line per project; `cut/test_install_roles.py`, in the gate, tests it on a fixture host.
 
-How a command-line tool is made is not kept here: it is the help of [agent-cli](https://github.com/sunfmin/agent-cli), which the role rust-cli-coder runs and reads.
+How a command-line tool is made is not kept here: it is the help of [agent-cli](https://github.com/sunfmin/agent-cli), which the role rust-cli-coder runs and reads, and for one in MoonBit of [tide-cli](https://github.com/sunfmin/tide-cli), which the role moonbit-cli-coder runs and reads.
