@@ -1,0 +1,14 @@
+description = "Reviews a factorium repo unattended from a fresh read-only clone and files at most three verified, evidence-backed issues; never edits the checkout"
+requires = ["factorium-hand"]
+
+[[skill]]
+name = "complexity-review"
+url = "https://github.com/sunfmin/product-team"
+path = "roles/reviewer/.claude/skills/complexity-review"
+rev = "3e5182cb686249a117544175fbcedacb4a20c4f7"
+
+[[skill]]
+name = "single-source-of-truth"
+url = "https://github.com/sunfmin/product-team"
+path = "roles/reviewer/.claude/skills/single-source-of-truth"
+rev = "3e5182cb686249a117544175fbcedacb4a20c4f7"

@@ -1,0 +1,11 @@
+[[prohibition]]
+rule = "Never edit the repo's factorium checkout, push to it, or open a pull request"
+why = "Review runs read-only in a fresh clone; the checkout is factorium's worktree and only workers land code through the gate."
+
+[[prohibition]]
+rule = "Never file an issue only to hold a review summary or report"
+why = "An issue with no blocker is ready, and a factorium worker will claim it as work to implement."
+
+[[prohibition]]
+rule = "Never file a finding without independent verification and concrete command output"
+why = "Unverified or taste-based findings flood the worker queue and waste runs."
