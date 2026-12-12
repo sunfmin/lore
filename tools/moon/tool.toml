@@ -1,17 +1,24 @@
-description = "moon: the MoonBit toolchain at the version tide-cli pins, at $HOME/.moon/bin, where a MoonBit tool's gate builds with it (tide-cli's scripts/moon-path)"
-check = '"$HOME/.moon/bin/moon" version'
+description = "moon: the MoonBit toolchain MoonBit's default channel offers now, found or installed side by side by the installed tide-cli's own resolver (its scripts/moon-path), the one every tool tide-cli makes builds on"
+# The check runs tide-cli's resolver, scripts/moon-path at the tag of the tide-cli on PATH, which is
+# the one home of which moon and moonc to use and where (`tide-cli help release`, "The toolchain"):
+# it asks the channel for its pair each run and passes only when a toolchain printing exactly that
+# pair is found ($HOME/.moon) or installed (under tide-cli's data directory, staged, then named).
+# It never writes $HOME/.moon, so a checkout still pinning a .moon-version keeps its toolchain; it
+# never falls back to an older one. No moon version is written here, so no MoonBit release moves
+# this file: rolesmith wants a static `version` its stdout shows, which is the last line it prints
+# once the pair is in place, not a version of MoonBit.
+check = '''
+v=$(tide-cli --version 2>/dev/null | sed -n 's/^tide-cli \([0-9][0-9.]*\).*/\1/p')
+[ -n "$v" ] || { echo "moon: no tide-cli on PATH, whose resolver names the toolchain" >&2; exit 1; }
+f=$(mktemp) || exit 1
+trap 'rm -f "$f"' EXIT
+curl -fsSL --retry 2 --max-time 30 -o "$f" "https://raw.githubusercontent.com/sunfmin/tide-cli/v$v/scripts/moon-path" || exit 1
+. "$f" || exit 1
+echo "$TIDE_CLI_MOON | $TIDE_CLI_MOONC | $TIDE_CLI_MOON_HOME (tide-cli $v's scripts/moon-path)"
+echo "moon: default-channel"
+'''
 [install]
-# The official installer at the pinned toolchain, into $HOME/.moon, then `moon update` so a fresh
-# install's registry index knows the modules a moon.mod names. It runs under a HOME of its own, so
-# it edits no shell rc. Both pins are copies of tide-cli's, which is their source: `version` of its
-# .moon-version (what `moon version` prints), the installer's argument of MOONC in its
-# packaging/release.sh (the installer names a toolchain by moonc's version). When tide-cli moves
-# them, its gate goes red on the old moon until these follow; rolesmith needs a static `version`.
-script = """
-set -e
-tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-curl -fsSL -o "$tmp/install.sh" https://cli.moonbitlang.com/install/unix.sh
-HOME="$tmp" MOON_HOME="$HOME/.moon" bash "$tmp/install.sh" '1.0.0-rc1+3c0520448'
-PATH="$HOME/.moon/bin:$PATH" "$HOME/.moon/bin/moon" update
-"""
-version = "0.1.20261126"
+# The check installs what it lacks, so installing is running it again: a channel that could not be
+# read, or an install that failed and left nothing behind, is tried once more, then refused.
+script = "true"
+version = "default-channel"
