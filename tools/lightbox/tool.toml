@@ -1,0 +1,5 @@
+description = "lightbox: holds the pictures of a repo's screens for the owner to look at, align and comment on"
+check = "lightbox --version"
+[install]
+brew = "sunfmin/tap/lightbox"
+version = "stable"                            # follows the tap: factorium cuts and installs each version

@@ -1,4 +1,5 @@
 description = "Gives an app's screens a deliberate visual design and proves it in render pictures; added beside the platform's coder role (ios-app-coder for an Apple app)"
+programs = ["agent-xcode", "lightbox"]
 
 [[skill]]
 name = "frontend-design"
