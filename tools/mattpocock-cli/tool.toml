@@ -1,0 +1,5 @@
+description = "mattpocock-cli: Matt Pocock's skills as its help, one topic per skill, and the steps of them a program can do as commands"
+check = "mattpocock-cli --version"
+[install]
+brew = "sunfmin/tap/mattpocock-cli"
+version = "stable"                            # follows the tap: factorium cuts and installs each version
