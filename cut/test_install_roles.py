@@ -11,7 +11,8 @@ that no longer exists, a project outside the role directories, and a git
 project with a bare remote whose committed .rolesmith-follow names main. The
 library's main then moves one commit. The role directory moves to it; the
 follower moves in one commit of rolesmith's files, pushed to its remote; a
-second run changes and commits nothing. A follower with an edited
+second run changes and commits nothing. Its roles are used with
+`--no-install`: the fixture HOME has no programs and installs none. A follower with an edited
 rolesmith.toml fails the run and is left as it was.
 
 Run: uv run --script cut/test_install_roles.py
@@ -73,7 +74,7 @@ class InstallRoles(unittest.TestCase):
         self.outside = self.tmp / "elsewhere"
         for d in (self.role_dir, self.checkout, self.gone, self.outside):
             d.mkdir(parents=True)
-            run(["rolesmith", "use", "coder", "--into", "claude-code", "--project", str(d)], env)
+            run(["rolesmith", "use", "coder", "--into", "claude-code", "--no-install", "--project", str(d)], env)
         run(["git", "init", "-q"], env, cwd=self.checkout)
         run(["git", "add", "rolesmith.toml"], env, cwd=self.checkout)
         run(["git", "commit", "-q", "-m", "pin roles"], env, cwd=self.checkout)
@@ -83,7 +84,7 @@ class InstallRoles(unittest.TestCase):
         self.follower = self.tmp / "follower"
         run(["git", "init", "-q", "--bare", "-b", "main", str(self.remote)], env)
         run(["git", "clone", "-q", str(self.remote), str(self.follower)], env)
-        run(["rolesmith", "use", "coder", "--into", "claude-code", "--project", str(self.follower)], env)
+        run(["rolesmith", "use", "coder", "--into", "claude-code", "--no-install", "--project", str(self.follower)], env)
         (self.follower / ".rolesmith-follow").write_text("main\n")
         (self.follower / "notes.txt").write_text("a person's file\n")
         run(["git", "add", "-A"], env, cwd=self.follower)
