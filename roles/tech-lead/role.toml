@@ -6,4 +6,4 @@ programs = ["mattpocock-cli"]
 name = "mattpocock-cli"
 url = "https://github.com/sunfmin/mattpocock-cli"
 path = "skills/mattpocock-cli"
-rev = "7d9c94dc89d49c4a4a2de29bebd4515571d28c9b"
+rev = "824994ae35b0a4f1a5f899fbabfbca0ec975f365"
