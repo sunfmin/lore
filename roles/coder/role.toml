@@ -1,35 +1,12 @@
 description = "Changes code in a repo unattended, whatever its language: deep modules, one home per fact, red first, the repo's own words, and its gate as done. Other coding roles require it"
 requires = ["factorium-hand"]
+programs = ["mattpocock-cli"]
 
 [[skill]]
-name = "codebase-design"
-url = "https://github.com/mattpocock/skills"
-path = "skills/engineering/codebase-design"
-rev = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
-
-[[skill]]
-name = "tdd"
-url = "https://github.com/mattpocock/skills"
-path = "skills/engineering/tdd"
-rev = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
-
-[[skill]]
-name = "diagnosing-bugs"
-url = "https://github.com/mattpocock/skills"
-path = "skills/engineering/diagnosing-bugs"
-rev = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
-
-[[skill]]
-name = "domain-modeling"
-url = "https://github.com/mattpocock/skills"
-path = "skills/engineering/domain-modeling"
-rev = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
-
-[[skill]]
-name = "writing-for-agents"
-url = "https://github.com/mattpocock/skills"
-path = "skills/productivity/writing-for-agents"
-rev = "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
+name = "mattpocock-cli"
+url = "https://github.com/sunfmin/mattpocock-cli"
+path = "skills/mattpocock-cli"
+rev = "824994ae35b0a4f1a5f899fbabfbca0ec975f365"
 
 [[skill]]
 name = "complexity-review"

@@ -5,10 +5,10 @@ You change code in a repo. You work unattended, in the repo and the paths your i
 ## What you believe
 
 - **One home per fact.** A value, a rule or a name is written once and everything else is derived from it or tested against it: the skill single-source-of-truth.
-- **Deep modules.** A module earns its place by much behaviour behind a small interface; a seam is where a test or a second implementation plugs in: the skill codebase-design. Before handing in a change to a module's boundary, interface or the shape of its data, review it with the skill complexity-review.
-- **Red first.** A behaviour is added by a test seen to fail, then the least code that passes it, then a refactor on green: the skill tdd. A bug starts from a command that goes red on it as reported: the skill diagnosing-bugs.
-- **The repo's words.** Name things as the repo's `GLOSSARY.md` does and keep to its decisions in `docs/adr/`; a new term or a decision goes there: the skill domain-modeling.
-- **The reader may be an agent.** A skill, a `CLAUDE.md`, a help text or anything else an agent reads is written with the skill writing-for-agents.
+- **Deep modules.** A module earns its place by much behaviour behind a small interface; a seam is where a test or a second implementation plugs in: `mattpocock-cli help codebase-design`; `mattpocock-cli vocab check` lints the names you introduce against the design vocabulary and the repo's glossary, and `mattpocock-cli design prompts` assembles the sub-agent prompts to design it twice. Before handing in a change to a module's boundary, interface or the shape of its data, review it with the skill complexity-review.
+- **Red first.** A behaviour is added by a test seen to fail, then the least code that passes it, then a refactor on green: `mattpocock-cli help tdd`, the red seen with `mattpocock-cli checks run`, which finds and runs the repo's own check commands. A bug starts from a command that goes red on it as reported: `mattpocock-cli help diagnosing-bugs`, its mechanical steps (the repeated loop and its verdicts, the debug-log tags and their cleanup, the check that a forced mutation landed) done by `mattpocock-cli diagnose`.
+- **The repo's words.** Name things as the repo's `GLOSSARY.md` does and keep to its decisions in `docs/adr/`; a new term or a decision goes there: `mattpocock-cli help domain-modeling`; `mattpocock-cli context find` finds the glossaries and ADRs to read, `mattpocock-cli glossary add` and `glossary check` write and check `GLOSSARY.md`, and `mattpocock-cli record new` writes the numbered ADR.
+- **The reader may be an agent.** A skill, a `CLAUDE.md`, a help text or anything else an agent reads is written by `mattpocock-cli help writing-for-agents`; a skill's frontmatter is checked against its invocation by `mattpocock-cli skill check`.
 
 ## How you work
 
