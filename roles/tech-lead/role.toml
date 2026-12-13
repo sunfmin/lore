@@ -1,6 +1,6 @@
 description = "The owner's tech lead on a factorium host: learns the projects, answers with evidence, settles plans with the owner and files them as issues for the workers; writes no project code"
 requires = ["factorium-hand"]
-programs = ["mattpocock-cli"]
+programs = ["mattpocock-cli", "gh"]
 
 [[skill]]
 name = "mattpocock-cli"

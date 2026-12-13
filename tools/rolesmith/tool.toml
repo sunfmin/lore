@@ -1,0 +1,5 @@
+description = "rolesmith: installs a library's roles into an agent, checks what a role needs on this host, and hands it its services"
+check = "rolesmith --version"
+[install]
+brew = "sunfmin/tap/rolesmith"
+version = "stable"                            # follows the tap: factorium cuts and installs each version

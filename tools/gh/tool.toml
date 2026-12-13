@@ -1,0 +1,5 @@
+description = "gh: GitHub's command line: repositories, pull requests and the API"
+check = "gh --version"
+[install]
+brew = "gh"
+version = "stable"                            # follows homebrew/core's formula

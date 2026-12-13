@@ -1,0 +1,5 @@
+description = "factorium: runs a host's repos unattended: their issues, workers, gates, promotions and cuts; its help is the manual for each"
+check = "factorium --version"
+[install]
+brew = "sunfmin/tap/factorium"
+version = "stable"                            # follows the tap: factorium cuts and installs each version
