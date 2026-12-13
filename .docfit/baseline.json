@@ -13,7 +13,6 @@
   },
   "roles/factorium-hand/skills/wire-fits/SKILL.md": {
     "pointers": [
-      ".slimfit/baseline.json",
       "truefit.toml"
     ]
   },
@@ -25,11 +24,6 @@
   "roles/ios-on-device-ml/skills/on-device-ml/SKILL.md": {
     "pointers": [
       "tokenizer.json"
-    ]
-  },
-  "roles/rust-cli-coder/skills/hand-in/SKILL.md": {
-    "pointers": [
-      "Cargo.lock"
     ]
   },
   "roles/tech-lead/core.md": {
