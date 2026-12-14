@@ -17,7 +17,7 @@
 - 小事直接做：读已知文件、改一行、答已知事实，不 spawn subagent、不开 workflow、不全仓库大搜。
 - 超过 ~30s 先说一句在干嘛、大概多久；有阶段性结果先给。
 - 轮询和等待都设上限，到了就报告现状。
-- Bash 前台最多 20s（`settings.mine.json` 的 `BASH_MAX_TIMEOUT_MS`），超了自动转后台。转后台后马上挂 Monitor 打心跳，不空等通知：`s=$(date +%s); while sleep 30; do echo "+$(( $(date +%s)-s ))s $(date +%T) | $(tail -n1 <输出文件>)"; done`，`timeout_ms` 设成预计耗时，任务完成就 TaskStop 它。心跳是给我看进度的，只在有人看的交互会话里挂；factorium worker 这类没人看的会话不挂心跳，等后台命令自己的退出通知（要盯的条件就用只在条件成立时才打印的 Monitor）。实测每次心跳都把整个上下文重读一遍：guild#66 有 30%、guild#34 有 50% 的输入 token 花在只回一句「还在跑」的唤醒上（slimfit#96）。
+- Bash 前台最多 20s（settings.mine.json 的 `BASH_MAX_TIMEOUT_MS`），超了自动转后台。转后台后马上挂 Monitor 打心跳，不空等通知：`s=$(date +%s); while sleep 30; do echo "+$(( $(date +%s)-s ))s $(date +%T) | $(tail -n1 <输出文件>)"; done`，`timeout_ms` 设成预计耗时，任务完成就 TaskStop 它。心跳是给我看进度的，只在有人看的交互会话里挂；factorium worker 这类没人看的会话不挂心跳，等后台命令自己的退出通知（要盯的条件就用只在条件成立时才打印的 Monitor）。实测每次心跳都把整个上下文重读一遍：两次会话分别有 30%、50% 的输入 token 花在只回一句「还在跑」的唤醒上。
 - 等了 5 分钟还没完，查清卡在哪（进程、日志、网络、锁、`sample`），再决定修、换路还是停下报告。
 - 报告给实测秒数，优化前后都要有数。
 
@@ -70,7 +70,7 @@ factorium 自己发：repo 的 `factorium.toml` 里有 `[cut]` 的，checkout �
 - **sudo**（仅限 admin 用户；标准用户见下条，不用 sudo）：没有 tty，每条都写 `SUDO_ASKPASS=$HOME/.local/bin/askpass sudo -A <cmd>`。会弹窗让我逐条批准；被拒就是失败，不重试。
 - **SSH 私钥只在 1Password**（没有 `~/.ssh/id_ed25519` 文件，sudoplz 解不开）：上条的 askpass 换成 `$HOME/.local/bin/askpass-op`，它用 `op read` 读 `op://Private/sudo-<LocalHostName>/password`（账号 my.1password.com），每次弹 Touch ID。条目不存在就让我建，密码不经你手。
 - **标准用户（非 admin）**：先用 `dseditgroup -o checkmember -m "$(id -un)" admin` 判断。回答 `NOT a member` 就是没有 root，sudo 也不可用。装什么、装到哪、brew 怎么装（`~/homebrew`），都照 `mac-host` skill 做；不往系统目录或别的用户的目录写，不为了装东西找 sudo。
-- **Flux**：手动跑（`cargo flux`、`./verify.sh`、`--only-check`……）也带 `FLUXFLAGS="-Ftimings -Ffixpoint-timeout=20 -Fcatch-bugs"`。不带的话一个卡住的 fixpoint 查询能无声跑几十分钟（实测 30+ 分钟、6.5GB）。超时 = 那个函数的 spec / 循环要拆小，不是调大时限。
+- **Flux**：手动跑（`cargo flux`、./verify.sh、`--only-check`……）也带 `FLUXFLAGS="-Ftimings -Ffixpoint-timeout=20 -Fcatch-bugs"`。不带的话一个卡住的 fixpoint 查询能无声跑几十分钟（实测 30+ 分钟、6.5GB）。超时 = 那个函数的 spec / 循环要拆小，不是调大时限。
 - **下载和安装**：先查本地缓存（`~/.cache/huggingface`、`~/.cache/modelscope`、下载目录、工具自带缓存），有就用。
   - 工具直接装，不用问：装进 `$HOME`、钉了版本、来自官方源、删掉就撤回的编译器、运行时、检查器、求解器、测试用浏览器及其依赖。repo 的 `gate-needs` / `cut-needs` 声明了的，照它的版本装。
   - 先问我，问之前绕开它继续，报告里写明要下什么、多大：数据和内容（模型权重、数据集、镜像、视频）；单次超过约 5 GB 的；没钉版本的；要付费、账号或写系统目录的。工具首次运行时的隐式拉取也照这两条分。
