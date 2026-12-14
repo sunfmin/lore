@@ -2,6 +2,7 @@
 [documents]
 "CLAUDE.md" = "agent"
 "README.md" = "readme"
+"global.md" = "product"
 "roles/apple-dev-signing/skills/sign-for-development/SKILL.md" = "skill"
 "roles/factorium-hand/skills/wire-fits/SKILL.md" = "skill"
 "roles/ios-device-runner/skills/run-on-a-device/SKILL.md" = "skill"
