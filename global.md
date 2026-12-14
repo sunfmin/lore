@@ -77,7 +77,7 @@ factorium 自己发：repo 的 `factorium.toml` 里有 `[cut]` 的，checkout �
 
 ## 设计和改系统
 
-改模块边界、接口、配置或数据的形状前，加载 `codebase-design`、`complexity-review`、`single-source-of-truth`，提交前对照检查。改文档、修一处 bug、改一行配置值不用加载。
+改模块边界、接口、配置或数据的形状前，读 `mattpocock-cli help codebase-design`，照 coder 角色（skill `rolesmith-coder`）的「One home per fact」「Deep modules」两条做；它们用的 skill 装在 `rolesmith-coder-single-source-of-truth`、`rolesmith-coder-complexity-review`。改文档、修一处 bug、改一行配置值不用。
 
 ## 给别的 APP 的文本
 
