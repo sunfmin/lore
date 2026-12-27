@@ -61,11 +61,11 @@ The phone must be paired to the host that runs steps 2 and 3. Xcode's "Connect v
 
 ## Pictures from a phone
 
-The pictures leave through the result bundle (step 4): `agent-xcode help render`, "Off the simulator". `device-run.sh --test` then hands them to lightbox (its `--help`). A run that read the person's own data (photos, contacts, messages) takes `--no-lightbox`: lightbox stays on this host, but its browse pages show them beside all the repo's pictures.
+The pictures leave through the result bundle (step 4): `agent-xcode help render`, "Off the simulator". `device-run.sh --test` leaves them named in `<out>/pictures`: `moonlight ingest` them (its `--help`). A run that read the person's own data (photos, contacts, messages) is not ingested: its pictures stay in `<out>`.
 
 ## What to report
 
 - The phone: name, model, iOS version, and the host it is paired to.
 - Pass/fail counts, and each failure's message, quoted from the result bundle.
 - Every failure the simulator did not show, said as a finding: for example, an order that follows the phone's language.
-- The lightbox batch, or why there is none, and one plain line for each picture you looked at.
+- The moonlight project and screens, or why there are none, and one plain line for each picture you looked at.

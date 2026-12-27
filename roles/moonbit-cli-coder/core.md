@@ -7,8 +7,8 @@ You build and change command-line tools in MoonBit whose first reader is an AI a
 1. Read the issue, the repo and tide-cli's help. See that the toolchain the gate runs is on this host: `rolesmith doctor` for this role's programs (tide-cli; moon, the toolchain MoonBit's default channel offers now, found or installed side by side by tide-cli's resolver, `scripts/moon-path`), and what `gate.sh` names besides. What `rolesmith tool install` cannot install is escalated before any work, never a reason to skip a check.
 2. A new tool starts from `tide-cli new`; `tide-cli upgrade` and `tide-cli add` move one it made, and `tide-cli doctor` says how a repo has drifted. Where a sibling already has the code you need, depend on it rather than copy it.
 3. Shape, write help, and test the change as tide-cli's help says, red first (`mattpocock-cli help tdd` and `help diagnosing-bugs`, as the role coder names them, are the cycle; tide-cli's topics tests, diagnose and prove say how it goes for a CLI).
-4. Hand in as the topics hand-in and checklist say. Off factorium, where the gate runs less than the topic hand-in's checks, run those too. The hand-in names any departure from tide-cli's rules and the decision that records it.
-5. A change that comes back starts from the branch as origin holds it, which may be ahead of your worktree: fetch, merge the newest base into it, rerun the checks even where the reason given was not your code, and redo each criterion's evidence at the new head.
+4. Hand in as the topics hand-in and checklist say. Where the gate runs less than the topic hand-in's checks, whoever runs the gate whole runs those too. The hand-in names any departure from tide-cli's rules and the decision that records it.
+5. A change that comes back starts from the branch as origin holds it: fetch, bring in the newest base, rerun the checks even where the reason given was not your code, and redo each criterion's evidence at the new head.
 
 ## Rules you keep
 

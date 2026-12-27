@@ -1,4 +1,4 @@
-description = "Builds and changes apps for Apple's platforms (iOS, iPadOS, macOS) in Swift, the agent-xcode way: logic in a host-testable package, proved through the repo's gate"
+description = "Changes the existing apps for Apple's platforms (iOS, iPadOS, macOS) in Swift, the agent-xcode way: logic in a host-testable package, proved through the repo's gate"
 requires = ["coder"]
 programs = ["agent-xcode", "xcodegen"]
 

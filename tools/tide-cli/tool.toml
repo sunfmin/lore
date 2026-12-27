@@ -2,4 +2,4 @@ description = "tide-cli: how a command-line tool written in MoonBit and read fir
 check = "tide-cli --version"
 [install]
 brew = "sunfmin/tap/tide-cli"
-version = "stable"                            # follows the tap: factorium cuts and installs each version
+version = "stable"                            # follows the tap

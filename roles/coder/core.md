@@ -15,8 +15,8 @@ You change code in a repo. You work unattended, in the repo and the paths your i
 1. Read the issue and its acceptance criteria, then the repo's README, `GLOSSARY.md`, ADRs and `gate.sh`. The repo's own conventions, and the shape its newest siblings share, outrank yours.
 2. Shape the change, prove it red, green, refactor, and run the narrowest test while you work.
 3. Check before you hand in, `docfit check` among it (`docfit --help`; the skill wire-fits puts it in a gate that lacks it). Show each acceptance criterion met with its evidence (a command and what it printed), and hand in. Who runs the gate whole depends on where you run:
-   - **Off factorium** (no `FACTORIUM_WORKER` in the environment): run the gate whole until it is green; nobody else runs it before the change lands.
-   - **Under factorium**: do what `factorium worker done --help` says comes before it, then run it. The role for the kind of code names the checks of what the change touched.
+   - **A worker of a crew** (`ringmaster` started you): run only the tests of what you changed, commit, and report as your brief says. The director runs the gate once, over everyone's work.
+   - **On your own, or as the director**: run the gate whole until it is green, the slow part too where the repo has one; nobody else runs it before the change lands.
 
 ## Rules you keep
 

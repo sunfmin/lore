@@ -35,11 +35,8 @@
 #                             holding --project (tracked and untracked, not ignored, files) mirrored to
 #                             ~/.cache/device-run/src/<repo> there, and the build runs in that mirror.
 #   --out <dir>               where the run's results land here (default ./.build/device-run)
-#   --no-lightbox             keep --test's pictures out of lightbox: for a run that read the person's own
-#                             data on the phone (their photos, contacts, messages)
 # --test exports the result bundle's attachments to <out>/attachments, names each picture as the test
-# named it in <out>/pictures, and adds those to lightbox when it is on the PATH (`lightbox add --help`);
-# the last line's "lightbox" is the batch, or null when lightbox is absent, refused them or was not asked.
+# named it in <out>/pictures; the last line's "pictures" is that directory, or null when there is none.
 # Exit: 0 when the action passed; 1 when it failed; 2 usage; 3 no phone found.
 
 # The whole script is one { } block, so bash reads all of it before running any: a rolesmith update
@@ -51,7 +48,7 @@ usage() { sed -n '2,/^set -euo/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; exit 2
 say() { printf 'device-run: %s\n' "$*" >&2; }
 die() { say "$*"; exit 1; }
 
-project= scheme= config=Debug udid= host= build_there= action= launch_secs=60 team=${APPLE_DEV_TEAM:-} out=./.build/device-run lightbox=1
+project= scheme= config=Debug udid= host= build_there= action= launch_secs=60 team=${APPLE_DEV_TEAM:-} out=./.build/device-run
 copies=() args=() tests=()
 while [ $# -gt 0 ]; do
   case $1 in
@@ -65,7 +62,6 @@ while [ $# -gt 0 ]; do
     --team) team=$2; shift 2 ;;
     --out) out=$2; shift 2 ;;
     --build-there) build_there=1; shift ;;
-    --no-lightbox) lightbox=; shift ;;
     --build) action=build; shift ;;
     --install) action=install; shift ;;
     --launch) action=launch; shift; case ${1:-} in ''|-*) ;; *) launch_secs=$1; shift ;; esac ;;
@@ -316,8 +312,8 @@ run_detached() { # command, bound in seconds -> its output in $out/run.log, its 
   return "$(on "cat $job/done")"
 }
 # The exported attachments are named by UUID; each picture is copied to <out>/pictures under the name
-# the test gave it (xcresulttool suffixes `_<n>_<UUID>`), so the same screen keeps one path in lightbox
-# run after run. lightbox's manifest is attached whole each time it changes: the one naming most is kept.
+# the test gave it (xcresulttool suffixes `_<n>_<UUID>`), so the same screen keeps one name
+# run after run. The render tests' manifest (lightbox.json) is attached whole each time it changes: the one naming most is kept.
 name_pictures() { # <exported dir> <pictures dir>
   rm -rf "$2" && mkdir -p "$2" || return 1
   awk -F'"' '/"exportedFileName"/ { file = $4 } /"suggestedHumanReadableName"/ { name = $4 }
@@ -328,14 +324,7 @@ name_pictures() { # <exported dir> <pictures dir>
       cp "$1/$file" "$2/$name" || return 1
     done
 }
-# Prints the batch lightbox took the pictures in; one line and nothing printed when it cannot.
-to_lightbox() { # <pictures dir>
-  command -v lightbox >/dev/null 2>&1 || { say "lightbox is not on the PATH, so the pictures are only in $1"; return 0; }
-  local r; if r=$(lightbox add --submitter "device-run $phone" "$1" 2>&1); then
-    printf '%s' "$r" | grep -o '"batch": *[0-9]*' | head -1 | grep -o '[0-9]*$'
-  else say "lightbox add refused the pictures, so they are only in $1: $(printf '%s' "$r" | tr -d '\n')"; fi
-}
-status=0 batch=
+status=0 pictures=null
 case $action in
   install) ;;
   launch)
@@ -359,12 +348,11 @@ case $action in
     else rm -rf "$out/attachments"; cp -R ~/.cache/device-run/"$bundle"/attachments "$out/attachments" 2>/dev/null || true; fi
     say "summary: $out/summary.json, attachments: $out/attachments"
     if [ -f "$out/attachments/manifest.json" ]; then
-      name_pictures "$out/attachments" "$out/pictures" || say "the pictures could not be named from $out/attachments"
-      if [ -z "$lightbox" ]; then say "--no-lightbox: the pictures are only in $out/pictures"
-      else batch=$(to_lightbox "$out/pictures"); [ -z "$batch" ] || say "lightbox batch $batch: $out/pictures"; fi
+      if name_pictures "$out/attachments" "$out/pictures"; then pictures="\"$out/pictures\""; say "pictures: $out/pictures"
+      else say "the pictures could not be named from $out/attachments"; fi
     fi ;;
 esac
-printf '{"phone":"%s","udid":"%s","host":"%s","bundle":"%s","action":"%s","source":"%s","status":%d,"lightbox":%s}\n' \
-  "$phone" "$udid" "${host:-$(hostname -s)}" "$bundle" "$action" "${source_sent:-}" "$status" "${batch:-null}" | tee "$out/run.json"
+printf '{"phone":"%s","udid":"%s","host":"%s","bundle":"%s","action":"%s","source":"%s","status":%d,"pictures":%s}\n' \
+  "$phone" "$udid" "${host:-$(hostname -s)}" "$bundle" "$action" "${source_sent:-}" "$status" "$pictures" | tee "$out/run.json"
 exit $(( status == 0 ? 0 : 1 ))
 }

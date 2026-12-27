@@ -2,4 +2,4 @@ description = "optokens: the host's Secrets, kept in 1Password and read from a l
 check = "optokens --version"
 [install]
 brew = "sunfmin/tap/optokens"
-version = "stable"                            # follows the tap: factorium cuts and installs each version
+version = "stable"                            # follows the tap

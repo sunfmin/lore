@@ -4,4 +4,4 @@ why = "A force push rewrites history others build on."
 
 [[prohibition]]
 rule = "Never push to the repo's base branch"
-why = "Work reaches the base only the way the process that started you lands it."
+why = "Work reaches the base only by a pull request whose gate is green."

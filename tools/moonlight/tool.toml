@@ -1,0 +1,5 @@
+description = "moonlight: holds the pictures of an app's screens for the owner to look at, annotate and approve"
+check = "moonlight --version"
+[install]
+brew = "sunfmin/tap/moonlight"
+version = "stable"                            # follows the tap

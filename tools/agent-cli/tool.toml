@@ -2,4 +2,4 @@ description = "agent-cli: how a command-line tool read first by an AI agent is m
 check = "agent-cli --version"
 [install]
 brew = "sunfmin/tap/agent-cli"
-version = "stable"                            # follows the tap: factorium cuts and installs each version
+version = "stable"                            # follows the tap

@@ -17,7 +17,7 @@
 - 小事直接做：读已知文件、改一行、答已知事实，不 spawn subagent、不开 workflow、不全仓库大搜。
 - 超过 ~30s 先说一句在干嘛、大概多久；有阶段性结果先给。
 - 轮询和等待都设上限，到了就报告现状。
-- Bash 前台最多 20s（settings.mine.json 的 `BASH_MAX_TIMEOUT_MS`），超了自动转后台。转后台后马上挂 Monitor 打心跳，不空等通知：`s=$(date +%s); while sleep 30; do echo "+$(( $(date +%s)-s ))s $(date +%T) | $(tail -n1 <输出文件>)"; done`，`timeout_ms` 设成预计耗时，任务完成就 TaskStop 它。心跳是给我看进度的，只在有人看的交互会话里挂；factorium worker 这类没人看的会话不挂心跳，等后台命令自己的退出通知（要盯的条件就用只在条件成立时才打印的 Monitor）。实测每次心跳都把整个上下文重读一遍：两次会话分别有 30%、50% 的输入 token 花在只回一句「还在跑」的唤醒上。
+- Bash 前台最多 20s（settings.mine.json 的 `BASH_MAX_TIMEOUT_MS`），超了自动转后台。转后台后马上挂 Monitor 打心跳，不空等通知：`s=$(date +%s); while sleep 30; do echo "+$(( $(date +%s)-s ))s $(date +%T) | $(tail -n1 <输出文件>)"; done`，`timeout_ms` 设成预计耗时，任务完成就 TaskStop 它。心跳是给我看进度的，只在有人看的交互会话里挂；没人看的会话（如 ringmaster 的 worker）不挂心跳，等后台命令自己的退出通知（要盯的条件就用只在条件成立时才打印的 Monitor）。实测每次心跳都把整个上下文重读一遍：两次会话分别有 30%、50% 的输入 token 花在只回一句「还在跑」的唤醒上。
 - 等了 5 分钟还没完，查清卡在哪（进程、日志、网络、锁、`sample`），再决定修、换路还是停下报告。
 - 报告给实测秒数，优化前后都要有数。
 
@@ -39,16 +39,20 @@
 - 直接往主干 push、主干 rebase、`--force` / `--force-with-lease` 都要我明确说。
 - 任务做完 -> `gh pr create` 到默认分支（`git symbolic-ref refs/remotes/origin/HEAD` 现取）；分支已有 PR -> push 即更新。Body 写做了啥、怎么验证、哪些没验证；`Closes #n`。
 - 自己开的 PR 自己合：检查全绿（`gh pr checks`；没配检查的，就是你跑过的测试都过了），改动没出任务范围 -> `gh pr merge --delete-branch`，切回默认分支 `git pull`。合错了用 revert 撤回。
-- factorium 管的 repo（`factorium checkout list` 里有的）：base 只由 factorium 的 promotion 写，不开 PR、不手动合、不往 base / proving 推；要改的开 factorium 的票（见下节）。别人的 PR 不合、不 approve。
+- 一批活一个分支、一个 PR，由 director（见下节）开和合；worker 只在本地提交。别人的 PR 不合、不 approve。
 - 发现 PR 已被合 -> 同样删分支、切回默认分支 `git pull`。
 
-## 给 factorium 开票
+## 多个 agent 一起干
 
-照 rolesmith 角色 factorium-hand 里「Filing an issue」那条指的地方（control 和每个 worker 的角色目录里都装着，也可直接读 `~/Developments/control/.claude/skills/rolesmith-factorium-hand/SKILL.md`）。票开在 factorium 的本地 tracker，不开 GitHub issue；内容拿不准的，consult 后再发。
+- 小事自己做；能拆成几件独立的事，你当 director，用 `ringmaster` 派 worker，做法照 `ringmaster --help`。
+- 所有人在同一个目录、同一个分支上改：director 先开好分支再派活，不开 worktree。一个仓库同一时间只有一个 director。
+- 全部做完，director 看一遍总 diff，跑一次完整门禁，绿了再推、开 PR、合。
+- worker 的问题 director 定；花钱、删了找不回、对外可见的才留给我。
+- 这次不做的事，在该仓库开 GitHub issue：先查重，写法见 skill `rolesmith-repo-hand`；内容拿不准的，consult 后再发。
 
 ## Homebrew 项目的发版
 
-factorium 自己发：repo 的 `factorium.toml` 里有 `[cut]` 的，checkout 一 idle（或最早没切的落地等过 `cut_bound`）就切版本、发布、安装，daemon 自己换到新版。不手动发；发版失败由 factorium 的 watch 处理，看 `factorium watch reports`。factorium 管的 repo 里还没有 `[cut]` 的，开票让它配上。
+我说发才发，由 director 做：照 sunfmin/homebrew-tap 里 workflows 的 README（发版约定的唯一出处），用该仓库自己的 release 脚本。发完在本机 `brew upgrade` 装上，核对 `--version`。
 
 ## 工具链（6）
 
@@ -61,7 +65,7 @@ factorium 自己发：repo 的 `factorium.toml` 里有 `[cut]` 的，checkout �
   - 加 / 改：非密值 `optokens put <project> --set "NAME=value"`；命令生成的密值 `--field-from-stdin "NAME"`；我知道的密值 `optokens put <project> --fields "NAME"`：它在 stderr 打一个一次性链接（tailnet 上，10 分钟），把链接给我，值不经过你
   - 列名字：`optokens list`（JSON，从不含值）
   - 新建任何凭据（token、密钥、部署 key）前，先在这里查有没有现成的。
-- **找我**：要我拍板或动手的事，factorium 的 worker 用 `factorium worker escalate` 交给 watch，watch 只把花钱的事写进 `factorium watch report --human`，我在 `factorium doctor` 里看；交互会话里写在报告最前面。factorium 把等我的票和 watch 报告里要我看的部分发到我的飞书（`settings feishu_owner`），控制中心终端会话的回复和提问由 factorium 读会话记录发过去（不装 hook）；我在飞书卡片上回；推送只走 factorium 这一个出口，不另起发送方。
+- **找我**：要我拍板或动手的事，写在报告最前面；我不在时，也写进对应的 issue 或 PR。
 - **skills**：`npx skills` 装在 `~/.agents/skills/<name>/`（链到 `~/.claude/skills/`），**那里不改**，`npx skills update` 会覆盖。
   - 来源看 `~/.agents/.skill-lock.json` 每个 skill 的 `source` + `skillPath`。
   - `source` 在 `sunfmin/` 下是我的，仓库在 `~/Developments/<repo>`：改 `skillPath` 那个文件 -> commit + push -> `npx skills update`。
