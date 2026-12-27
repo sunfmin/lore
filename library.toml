@@ -2,3 +2,4 @@ name = "felix"
 description = "Felix's roles for coding agents"
 rolesmith = "0.1.6"
 taps = ["sunfmin/tap"]
+unlisted = ["crochet", "drumbeat", "hkj", "inspectvideo", "kith-and-kin", "wxread"]
