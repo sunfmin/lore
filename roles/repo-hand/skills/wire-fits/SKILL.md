@@ -13,7 +13,7 @@ A check goes in the cheapest stage that still catches what it guards before it c
 
 | Stage | What goes there | The fits' part |
 |---|---|---|
-| **Fast gate**: `gate.sh`, before every merge | what no merge may break, in seconds to a minute or two | `docfit check`, `truefit check`, and `slimfit check` in place of the repo's test command |
+| **Fast gate**: `gate.sh`, before every push to the default branch or merge | what neither may break, in seconds to a minute or two | `docfit check`, `truefit check`, and `slimfit check` in place of the repo's test command |
 | **Slow gate**: a script of its own, before a merge or a release | what takes minutes, such as release builds | `truefit model`, even where its help would allow the fast gate |
 
 Debt the fits hold at a baseline is paid when the owner asks: each fit's `next --all` lists it.

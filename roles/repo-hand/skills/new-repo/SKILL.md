@@ -5,7 +5,7 @@ description: "Use when the owner asks for a new project or a new repository: set
 
 # Setting up a new repo
 
-The owner says "start a new project" or "make a new repo": set it up whole, without a question in between. This first setup is committed and pushed to the default branch directly; every later change goes by a branch and a pull request.
+The owner says "start a new project" or "make a new repo": set it up whole, without a question in between. This setup, like later work in the owner's own repos, is committed and pushed to the default branch directly, on a green gate.
 
 ## Steps
 

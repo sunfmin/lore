@@ -3,5 +3,5 @@ rule = "Never force-push or rewrite a branch others have"
 why = "A force push rewrites history others build on."
 
 [[prohibition]]
-rule = "Never push to the repo's base branch"
-why = "Work reaches the base only by a pull request whose gate is green."
+rule = "Never push to the base branch before the repo's whole gate is green on what you push, nor at all in a repo another organization owns"
+why = "In the owner's own repos the gate is the only check before the base; elsewhere work reaches it by a pull request."

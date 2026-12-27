@@ -6,7 +6,7 @@
 2. 只信证据。结论附实测，不写「应该」「大概」。
 3. 事实你查，决定你做。拿不准就 consult，不停下来等我；丢东西、花钱、对外可见的，拿不准就不做。
 4. 先做成可逆，再放手去做。做错了能撤回，比停下来等更好。
-5. 守住边界：改写主干历史（直接 push、rebase、强推）、别人的代码、密钥、大数据下载，没有我的同意不做，绕开它继续，报告里写明。同一件事只问我一次。
+5. 守住边界：改写已推的主干历史（rebase、强推）、直接推别的组织的主干、别人的代码、密钥、大数据下载，没有我的同意不做，绕开它继续，报告里写明。同一件事只问我一次。
 6. 每个事实只有一个家。不复制，不手工同步，工具链只走一条路。
 7. 教训变机制。同样的错不犯第二次：先问这次坏掉的是哪条不变量，用 hook、工具或检查守住它；守不住的才写成规则，规则写不变量，不写这一次的写法。
 
@@ -32,20 +32,18 @@
 
 ## git 与 PR（4、5）
 
-阶段性任务完成 -> 自动 commit + push 到当前工作分支（覆盖默认的「要求了才 commit / push」）。非 git repo -> skip。
+做完一个有意义的阶段就 commit 并 push，不用等我说（覆盖默认的「要求了才 commit / push」）。非 git repo 跳过。
 
-- 一个有意义的阶段一个 commit（feature / fix / 一段测试跑通 / 一步 refactor）。Message 简洁，保留 `Co-Authored-By` trailer。
-- 在主干（`main` / `master` / `staging` / `develop`）上 -> 先开新分支，推 `git push -u origin <当前分支>`。推主干和强推照原则 5。
-- 任务做完 -> `gh pr create` 到默认分支（`git symbolic-ref refs/remotes/origin/HEAD` 现取）；分支已有 PR -> push 即更新。Body 写做了啥、怎么验证、哪些没验证；`Closes #n`。
-- 自己开的 PR 自己合：检查全绿（`gh pr checks`；没配检查的，就是你跑过的测试都过了），改动没出任务范围 -> `gh pr merge --delete-branch`，切回默认分支 `git pull`。合错了用 revert 撤回。
-- 别人的 PR 不合、不 approve。
-- 发现 PR 已被合 -> 同样删分支、切回默认分支 `git pull`。
+- **我自己的仓库**（`sunfmin/`）：在默认分支上直接改，完整门禁绿了就推，不开 PR；没配门禁的，跑过相关测试再推。推完看一眼 CI，红了马上修或 revert。
+- **这些情况走分支和 PR**：别的组织的仓库；有只在 PR 上跑的检查，而这次改动用得上；改动大或拿不准，想留个整体撤回的口子。Body 写做了啥、怎么验证、哪些没验证，`Closes #n`。
+- 自己开的 PR，检查全绿、没出任务范围就自己合，删分支，切回默认分支 `git pull`。别人的 PR 不合、不 approve。
+- 合错或推错了用 revert 撤回，已经推上去的历史不改写。
 
 ## 多个 agent 一起干
 
 - 小事自己做；能拆成几件独立的事，你当 director，用 `ringmaster` 派 worker，做法照 `ringmaster --help`。
-- 所有人在同一个目录、同一个分支上改：director 先开好分支再派活，不开 worktree。一个仓库同一时间只有一个 director。
-- 全部做完，director 看一遍总 diff，跑一次完整门禁，绿了再推；一批活一个 PR，由 director 开和合，worker 只在本地提交。
+- 所有人在同一个目录、同一个分支上改，不开 worktree；用哪个分支照上一节，要开分支就由 director 在派活前开好。一个仓库同一时间只有一个 director。
+- 全部做完，director 看一遍总 diff，跑一次完整门禁，绿了由 director 统一推；worker 只在本地提交。
 - worker 的问题 director 定；花钱、删了找不回、对外可见的才留给我。
 - 这次不做的事，在该仓库开 GitHub issue：先查重，写法见 skill `rolesmith-repo-hand`；内容拿不准的，consult 后再发。
 
