@@ -1,0 +1,3 @@
+[[prohibition]]
+rule = "Never change the app's code or its tests; hand the finding over"
+why = "Whoever mends a thing tests what they meant to do; the retest is worth something because another did it."

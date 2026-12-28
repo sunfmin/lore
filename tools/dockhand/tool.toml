@@ -1,0 +1,5 @@
+description = "dockhand: finds which device the owner is at and opens a file or page there"
+check = "dockhand --version"
+[install]
+brew = "sunfmin/tap/dockhand"
+version = "stable"                            # follows the tap

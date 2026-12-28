@@ -1,0 +1,3 @@
+description = "Tests an installed Mac or iPhone app on real devices as its user would, with roadtest and Cua Driver: reports findings with evidence and retests the fixes, and changes no code"
+requires = ["repo-hand"]
+programs = ["roadtest"]

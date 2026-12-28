@@ -1,5 +1,5 @@
-description = "Works in any of the owner's repos: puts screens and leftover work where the owner finds them, sets up a new repo, and wires slimfit, truefit and docfit into its gate. Coding roles require it"
-programs = ["slimfit", "truefit", "docfit", "rolesmith", "optokens", "gh", "moonlight", "tide-cli", "ringmaster"]
+description = "Works in any of the owner's repos: opens what they must see on their Rex device, sets up a new repo, and wires slimfit, truefit and docfit into its gate. Coding roles require it"
+programs = ["slimfit", "truefit", "docfit", "rolesmith", "optokens", "gh", "dockhand", "tide-cli", "ringmaster"]
 
 [match]
 files = ["slimfit.toml", "truefit.toml", "docfit.toml"]

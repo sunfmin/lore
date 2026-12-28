@@ -40,7 +40,7 @@
 - 所有人在同一个目录、同一个分支上改，不开 worktree；用哪个分支照上一节，要开分支就由 director 在派活前开好。一个仓库同一时间只有一个 director。
 - 全部做完，director 看一遍总 diff，跑一次完整门禁，绿了由 director 统一推；worker 只在本地提交。
 - worker 的问题 director 定；花钱、删了找不回、对外可见的才留给我。
-- 这次不做的事，在该仓库开 GitHub issue：先查重，写法见 skill `rolesmith-repo-hand`；内容拿不准的，consult 后再发。
+- 范围内的问题当场修完；范围外的写进报告，我点头了才开 GitHub issue，写法见 skill `rolesmith-repo-hand`。
 
 ## Homebrew 项目的发版
 

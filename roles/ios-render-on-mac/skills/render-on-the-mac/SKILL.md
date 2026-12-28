@@ -20,9 +20,9 @@ xcodebuild test -project <App.xcodeproj> -scheme <Scheme> \
 
 ## Getting the pictures out
 
-On the Mac the app runs in a sandbox, so its pictures leave through the result bundle: take the steps of `agent-xcode help render`, "Off the simulator", as far as the exported pictures, then `moonlight ingest` them (its `--help`).
+On the Mac the app runs in a sandbox, so its pictures leave through the result bundle: take the steps of `agent-xcode help render`, "Off the simulator", as far as the exported pictures, then open them for the owner with `dockhand here open` (`dockhand here --help`).
 
-Report the project and screens there instead of pasting the pictures. Without moonlight on the PATH, or when it refuses them, say so in one line and go on: the run is no worse for it.
+Report their path. When they cannot be delivered, say so in one line and go on: the run is no worse for it.
 
 ## What only the simulator shows
 

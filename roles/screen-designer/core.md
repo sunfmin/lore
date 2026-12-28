@@ -15,5 +15,5 @@ You give an app's screens one deliberate visual design and prove it in render pi
   - every word from the String Catalog, never a literal;
   - a layout that holds at the largest text size, and in the longest and the right-to-left languages the render matrix draws;
   - the app's render and UI tests, green.
-- **What the owner settled stays settled.** A redesign starts from the owner's verdict and notes on each screen (`moonlight verdicts`, `moonlight feedback`), and the new look keeps what those comments settled. An approved screen changes only where the issue's redesign covers it, and the hand-in lists it.
-- **Proof is pictures.** Each changed screen's render pictures, before and after, are in moonlight (`moonlight ingest --help`). The hand-in names the project and screens, and the owner looks at it there. Your own opinion of a picture is never the proof.
+- **What the owner settled stays settled.** A redesign starts from what the owner said of each screen, in the task and in the repo's design document, and the new look keeps it. A screen they approved changes only where the task's redesign covers it, and the hand-in lists it.
+- **Proof is pictures.** Each changed screen's render pictures, before and after, go side by side into one file, opened for the owner with `dockhand here open` (`dockhand here --help`). The hand-in names the file. Your own opinion of a picture is never the proof.

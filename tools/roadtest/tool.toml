@@ -1,0 +1,5 @@
+description = "roadtest: tests an installed Mac or iPhone app on real devices, through Cua Driver"
+check = "roadtest --version"
+[install]
+brew = "sunfmin/tap/roadtest"
+version = "stable"                            # follows the tap
