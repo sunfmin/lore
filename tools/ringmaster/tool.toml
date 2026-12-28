@@ -1,0 +1,5 @@
+description = "ringmaster: directs Codex, agy and Claude Code workers side by side in Rex panes"
+check = "ringmaster --version"
+[install]
+brew = "sunfmin/tap/ringmaster"
+version = "stable"                            # follows the tap
