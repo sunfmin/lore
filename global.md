@@ -36,11 +36,10 @@
 
 ## 多个 agent 一起干
 
-- 能拆成几件独立的事，你当 director，用 `ringmaster` 派 worker，做法照 `ringmaster --help`。
-- 所有人在同一个目录、同一个分支上改，不开 worktree；用哪个分支照上一节，要开分支就由 director 在派活前开好。一个仓库同一时间只有一个 director。
-- 全部做完，director 看一遍总 diff，跑一次完整门禁，绿了由 director 统一推；worker 只在本地提交。
+- 能拆成几件独立的事，你当 director，照 `felix/tech-lead` 做：会话没带这个角色的，先读 `rolesmith prompt felix/tech-lead`。用 `ringmaster` 派 worker，命令照 `ringmaster --help`。
+- 所有人在同一个分支上改；用哪个分支照上一节，要开分支就由 director 在派活前开好。一个仓库同一时间只有一个 director。
 - worker 的问题 director 定；花钱、删了找不回、对外可见的才留给我。
-- 范围内的问题当场修完；范围外的写进报告，我点头了才开 GitHub issue，写法见 skill `rolesmith-repo-hand`。
+- 范围外的问题写进报告，我点头了才开 GitHub issue，写法见 skill `rolesmith-repo-hand`。
 
 ## Homebrew 项目的发版
 
