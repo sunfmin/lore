@@ -43,7 +43,7 @@
 
 ## Homebrew 项目的发版
 
-每晚 2 点由 `sendoff` 自动发有改动的工具。白天要提前发，我说发才发，由 director 做：照 `sendoff --help` 出计划，核对后执行，发完核对本机 `--version`。发版约定的唯一出处是 sunfmin/homebrew-tap 里 workflows 的 README。
+每晚 2 点由 `sendoff` 自动发有改动的工具。白天要提前发，我说发才发，由 director 做：照 `sendoff --help` 出计划，核对后执行，发完核对本机 `--version`。工具仓库要满足的条件看 `sendoff help repository`，签名和公开发布看 sunfmin/homebrew-tap 里 workflows 的 README。
 
 ## 工具链
 
