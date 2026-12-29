@@ -15,7 +15,7 @@ The owner says "start a new project" or "make a new repo": set it up whole, with
 
 2. **Gate.** `gate.sh` runs the checks the stack can run today (the coding role of that stack says which).
 
-   **A Homebrew project's release** is the contract in sunfmin/homebrew-tap, its one home: `gh api repos/sunfmin/homebrew-tap/contents/.github/workflows/README.md -H 'Accept: application/vnd.github.raw'`. Write the repo's packaging/release.sh by it. The repo is public: the tap's run checks it out.
+   **A Homebrew project** is released by `sendoff`. By `sendoff help repository`, the contract's home, write its tracked sendoff.toml and its executable `packaging/release.sh build`, and add `sendoff check` to `gate.sh`. The repo is public: the tap's run checks it out.
 3. **Fits**: the skill wire-fits.
 4. **Done when `./gate.sh` is green.** Commit and push to the default branch as one commit of the setup.
-5. **Report** the repo's link and the files written. For a Homebrew project, report that `packaging/release.sh build` runs green locally into a temp dir.
+5. **Report** the repo's link and the files written. For a Homebrew project, report what `sendoff check` answers.
