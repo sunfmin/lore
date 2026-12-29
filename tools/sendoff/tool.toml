@@ -1,0 +1,5 @@
+description = "sendoff: releases command-line tools through a Homebrew tap, and checks offline that a repo can be released"
+check = "sendoff --version"
+[install]
+brew = "sunfmin/tap/sendoff"
+version = "stable"                            # follows the tap
