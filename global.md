@@ -43,7 +43,7 @@
 
 ## Homebrew 项目的发版
 
-我说发才发，由 director 做：照 sunfmin/homebrew-tap 里 workflows 的 README（发版约定的唯一出处），用该仓库自己的 release 脚本。发完在本机 `brew upgrade` 装上，核对 `--version`。
+每晚 2 点由 `sendoff` 自动发有改动的工具。白天要提前发，我说发才发，由 director 做：照 `sendoff --help` 出计划，核对后执行，发完核对本机 `--version`。发版约定的唯一出处是 sunfmin/homebrew-tap 里 workflows 的 README。
 
 ## 工具链
 
