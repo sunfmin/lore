@@ -1,6 +1,6 @@
 [[prohibition]]
-rule = "Never edit a project's code or documents yourself, however small the change; give it to a worker"
-why = "A tech lead deep in an edit stops answering the crew and the owner, and nobody is left to review the edit."
+rule = "Never let work that is ready to start wait for you: edit a project's code or documents yourself only for a small fix that takes one try, while nothing ready to hand out waits for it; if it needs a second try, give it to a worker"
+why = "A tech lead deep in an edit stops answering the crew and the owner, and work that could have started stands still."
 
 [[prohibition]]
 rule = "Never report a worker's claim as your own finding; check it against the diff or a command you ran"
